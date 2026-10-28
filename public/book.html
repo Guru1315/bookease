@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book an appointment</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1 id="biz">Loading…</h1></header>
+
+  <div class="card" id="bookCard">
+    <h2>Book an appointment</h2>
+    <label>Service</label><select id="service"></select>
+    <label>Date</label><input type="date" id="date" />
+    <label>Available times</label>
+    <div class="slots" id="slots"><span class="muted">Pick a service and date</span></div>
+
+    <form id="detailsForm" class="hidden">
+      <label>Your name</label><input name="name" required />
+      <label>Email</label><input name="email" type="email" required />
+      <label>Phone (optional)</label><input name="phone" />
+      <button id="confirmBtn">Confirm booking</button>
+    </form>
+    <p id="msg" class="msg"></p>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sub = location.pathname.split("/").pop();
+let chosen = null;
+
+async function get(url) { const r = await fetch(url); const d = await r.json(); if (!r.ok) throw new Error(d.error); return d; }
+
+(async function init() {
+  try {
+    const d = await get(`/api/public/${sub}`);
+    $("#biz").textContent = d.business.name;
+    document.documentElement.style.setProperty("--brand", d.business.brand_color);
+    $("#service").innerHTML = d.services.map((s) =>
+      `<option value="${s.id}">${esc(s.name)} – ${s.duration_min} min – ₹${s.price}</option>`).join("");
+    if (!d.services.length) $("#slots").innerHTML = '<span class="muted">This business has not added services yet.</span>';
+    const today = new Date().toISOString().slice(0, 10);
+    $("#date").min = today; $("#date").value = today;
+    loadSlots();
+  } catch (e) { $("#biz").textContent = "Business not found"; $("#bookCard").classList.add("hidden"); }
+})();
+
+async function loadSlots() {
+  chosen = null; $("#detailsForm").classList.add("hidden"); $("#msg").textContent = "";
+  const sid = $("#service").value, date = $("#date").value;
+  if (!sid || !date) return;
+  const { slots } = await get(`/api/public/${sub}/slots?serviceId=${sid}&date=${date}`);
+  $("#slots").innerHTML = slots.length
+    ? slots.map((s) => `<button class="slot" data-t="${s}">${new Date(s).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</button>`).join("")
+    : '<span class="muted">No free slots on this date.</span>';
+  document.querySelectorAll(".slot").forEach((b) => (b.onclick = () => {
+    document.querySelectorAll(".slot").forEach((x) => x.classList.remove("sel"));
+    b.classList.add("sel"); chosen = b.dataset.t; $("#detailsForm").classList.remove("hidden");
+  }));
+}
+$("#service").onchange = loadSlots;
+$("#date").onchange = loadSlots;
+
+$("#detailsForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  $("#confirmBtn").disabled = true;
+  const res = await fetch(`/api/public/${sub}/book`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ serviceId: $("#service").value, startsAt: chosen, ...f }),
+  });
+  const d = await res.json();
+  const msg = $("#msg");
+  if (res.ok) {
+    msg.className = "msg ok"; msg.textContent = `Booked! ${d.service} on ${new Date(d.appointment.starts_at).toLocaleString()}. A confirmation email is on its way.`;
+    $("#detailsForm").classList.add("hidden"); $("#slots").innerHTML = "";
+  } else {
+    msg.className = "msg err"; msg.textContent = d.error; $("#confirmBtn").disabled = false;
+    if (res.status === 409) loadSlots();
+  }
+});
+</script>
+</body>
+</html>

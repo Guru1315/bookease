@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BookEase – Owner Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>BookEase</h1>
+    <button id="logout" class="ghost small hidden">Log out</button>
+  </header>
+
+  <!-- Signed-out view -->
+  <section id="authView">
+    <div class="row">
+      <div class="card">
+        <h2>Register your business</h2>
+        <form id="signupForm">
+          <label>Business name</label><input name="businessName" required />
+          <label>Subdomain (a-z, 0-9, -)</label><input name="subdomain" pattern="[a-z0-9-]{3,30}" required placeholder="glamsalon" />
+          <label>Email</label><input name="email" type="email" required />
+          <label>Password (8+ chars)</label><input name="password" type="password" minlength="8" required />
+          <button>Create workspace</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Log in</h2>
+        <form id="loginForm">
+          <label>Email</label><input name="email" type="email" required />
+          <label>Password</label><input name="password" type="password" required />
+          <button>Log in</button>
+        </form>
+      </div>
+    </div>
+    <p id="authMsg" class="msg err"></p>
+  </section>
+
+  <!-- Dashboard view -->
+  <section id="dashView" class="hidden">
+    <div class="card">
+      <h2 id="bizName"></h2>
+      <p class="muted">Public booking page: <a id="bookLink" target="_blank"></a></p>
+      <p class="muted">Plan: <span class="badge" id="planBadge"></span> &nbsp; Bookings this month: <b id="usage"></b></p>
+      <div id="billing" style="display:flex; gap:8px; flex-wrap:wrap"></div>
+      <p id="billMsg" class="msg"></p>
+    </div>
+
+    <div class="card">
+      <h2>Services</h2>
+      <table><thead><tr><th>Name</th><th>Minutes</th><th>Price (₹)</th><th></th></tr></thead><tbody id="svcBody"></tbody></table>
+      <form id="svcForm" class="row" style="margin-top:12px">
+        <input name="name" placeholder="Haircut" required />
+        <input name="duration_min" type="number" min="5" placeholder="Minutes" required />
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price" required />
+        <button>Add service</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Upcoming appointments</h2>
+      <table><thead><tr><th>When</th><th>Customer</th><th>Service</th><th>Status</th><th></th></tr></thead><tbody id="apptBody"></tbody></table>
+      <p id="noAppt" class="muted hidden">No appointments yet. Share your booking link!</p>
+    </div>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
