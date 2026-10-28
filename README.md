@@ -27,6 +27,17 @@ Small businesses sign up, get their own booking page and dashboard; customers bo
 
 Notes: the free plan sleeps after ~15 minutes idle (first request takes ~30 s to wake), so open the site a minute before a demo. Wildcard subdomains (`shop.yourdomain.com`) need a custom domain on a paid plan; the path-style `/b/<subdomain>` URLs work on the free plan.
 
+## Deploy to Vercel (alternative to Render)
+
+`api/index.js` exports the Express app as a serverless function and `vercel.json` routes every non-static request to it (files in `public/` are served directly).
+
+1. Vercel dashboard: **Add New -> Project**, import the `bookease` GitHub repo. Leave the framework preset on **Other** and the build settings empty.
+2. Under **Environment Variables** add: `DATABASE_URL`, `JWT_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `N8N_WEBHOOK_BASE`, `N8N_SECRET`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (same meaning as in `.env.example`).
+3. **`DATABASE_URL` must be Supabase's *Transaction pooler* string** (Supabase -> Connect -> Transaction pooler, port 6543). Serverless functions open many short connections, and the direct address is IPv6 only.
+4. Deploy. Customers book at `https://<your-app>.vercel.app/b/<subdomain>`.
+
+Serverless notes: each function instance keeps at most 2 database connections (`DB_POOL_MAX` overrides this); the first request after idle has a short cold start; and PDF invoices rely on `vercel.json` including pdfkit's font files, so test **Invoice PDF** once after deploying.
+
 ## Project layout
 
 ```
@@ -36,6 +47,9 @@ src/auth.js           JWT creation/verification, role checks
 src/billing.js        Razorpay order creation + signature verification + plan upgrade
 src/invoices.js       PDF invoice generation + Supabase Storage upload/signed URLs
 src/plans.js          Free / Pro / Business plan limits
+api/index.js          Vercel serverless entry (exports the Express app)
+vercel.json           Vercel routing and bundled files
+render.yaml           Render blueprint
 src/notify.js         Webhook calls to n8n
 public/index.html     Owner signup, login, dashboard
 public/book.html      Public customer booking page
