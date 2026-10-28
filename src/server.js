@@ -306,6 +306,38 @@ app.get("/b/:sub", (req, res) => res.sendFile(path.join(__dirname, "..", "public
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
+// Deployment self-check: open /api/health/db in a browser. Shows whether the database is
+// reachable and, if not, a plain-English reason. Never returns secret values.
+function dbHint(err) {
+  const msg = String((err && err.message) || "");
+  if (/tenant or user not found/i.test(msg)) return "The pooler rejected the username. With a Supabase pooler string the user must be postgres.<project-ref> (for this project: postgres.ubxrlpyuscwolgtrijfl), not just postgres.";
+  if (err && err.code === "28P01") return "Wrong database password. Reset it in Supabase (Project Settings -> Database) and URL-encode special characters (@ becomes %40).";
+  if (err && (err.code === "ENOTFOUND" || err.code === "ENETUNREACH")) return "Cannot reach that host. Use the Transaction pooler string (port 6543) from Supabase -> Connect, not the direct db.<ref>.supabase.co address (IPv6 only).";
+  if (err && err.code === "ECONNREFUSED") return "Connection refused: DATABASE_URL is probably missing in Vercel's environment variables (or points to localhost).";
+  if (err && err.code === "42P01") return "Connected, but the tables do not exist in this database. Run schema.sql in the Supabase project that DATABASE_URL points to.";
+  if (/timeout/i.test(msg)) return "Connection timed out. Check the host and port in DATABASE_URL.";
+  return "Unrecognised error. Check DATABASE_URL, then see the code field.";
+}
+
+app.get("/api/health/db", wrap(async (req, res) => {
+  const env = {};
+  ["DATABASE_URL", "JWT_SECRET", "SUPABASE_URL", "SUPABASE_SERVICE_KEY", "N8N_WEBHOOK_BASE", "N8N_SECRET", "RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET"]
+    .forEach((k) => { env[k] = !!process.env[k]; });
+  try {
+    const r = await db.query(
+      `select count(*)::int as n from information_schema.tables
+        where table_schema = 'public'
+          and table_name in ('tenants','users','services','customers','appointments','invoices','payments')`
+    );
+    const n = r.rows[0].n;
+    res.json({ ok: n === 7, tablesFound: n, tablesExpected: 7, env,
+      hint: n === 7 ? "Database reachable and all tables present." : "Connected, but some tables are missing. Run schema.sql in the project DATABASE_URL points to." });
+  } catch (err) {
+    console.error("health/db failed:", err.code, err.message);
+    res.status(500).json({ ok: false, code: err.code || null, hint: dbHint(err), env });
+  }
+}));
+
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: "Server error" });

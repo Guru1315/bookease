@@ -14,6 +14,9 @@ const pool = new Pool({
   connectionTimeoutMillis: 10000,
 });
 
+// An idle client dropped by the pooler must not crash the function.
+pool.on("error", (err) => console.error("Idle database client error:", err.message));
+
 module.exports = {
   query: (text, params) => pool.query(text, params),
   pool,
