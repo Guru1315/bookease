@@ -7,16 +7,18 @@ except the steps marked **(you)**.
 
 | Item | Status |
 |---|---|
-| Migrations 01-17 (core schema, RLS, booking RPCs, billing) | applied earlier |
-| Migrations 18-22 in `supabase/migrations/` (native automation, workflows, features, cron, alert guard) | applied |
+| All 26 migrations in `supabase/migrations/` (filenames = applied versions) | applied |
+| 01-17: core schema, RLS, booking RPCs, billing (exported from history, personal data redacted) | applied earlier |
+| 18-23: native automation, workflows, features, cron, alert guard, alert recipient | applied |
 | Extensions `pg_cron`, `pg_net`, `btree_gist`, `pgcrypto`, `supabase_vault` | enabled |
 | Vault secret `automation_secret` (64 hex chars, generated in-database) | created |
 | Private bucket `invoices` (PDF only, 5 MB) + RLS policy | configured |
 | 8 Edge Functions | deployed |
 | 7 cron jobs (`select jobname, schedule from cron.job;`) | scheduled |
 
-> Migrations 01-17 live in the project's migration history. To export them as files:
-> `npx supabase login`, `npx supabase link --project-ref ubxrlpyuscwolgtrijfl`, then `npx supabase migration fetch`.
+> Migrations 10, 12 and 16 originally contained an n8n webhook URL and an email address; the exported files show
+> `<redacted-...>` placeholders instead. n8n is no longer used (migration 18 deletes those settings).
+> For a fresh project, run the files in order (`npx supabase db push`), then set `admin_alert_email` and the Vault secrets.
 
 ### Redeploying Edge Functions (CLI)
 
