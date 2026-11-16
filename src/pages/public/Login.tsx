@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Loader2, Lock, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { Skyline } from "@/components/landing/Skyline";
+import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -27,7 +27,7 @@ export default function Login() {
 
   return (
     <div className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-4">
-      <Skyline />
+      <PhotoBackdrop start={1} dim={0.62} />
       <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6 }}
         className="relative z-10 w-full max-w-md rounded-3xl p-8 shadow-2xl shadow-black/40 glass sm:p-10">
         <Logo dark />

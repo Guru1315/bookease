@@ -3,7 +3,7 @@ import { CalendarCheck2, CheckCircle2, Clock, Loader2, MapPin, Phone, Store, Use
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { Skyline } from "@/components/landing/Skyline";
+import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { EmptyState } from "@/components/layout/Page";
 import { SlotPicker } from "@/components/SlotPicker";
@@ -96,7 +96,7 @@ export default function BookingPage() {
   return (
     <div className="min-h-screen bg-background">
       <section className="relative isolate overflow-hidden">
-        <Skyline intensity="soft" />
+        <PhotoBackdrop start={3} interval={9000} dim={0.6} />
         <div className="relative z-10 mx-auto max-w-5xl px-5 pt-6 pb-24">
           <div className="flex items-center justify-between"><Logo dark />
             {session ? <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white"><Link to="/my">My bookings</Link></Button> : null}

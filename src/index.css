@@ -70,6 +70,17 @@
 @keyframes lb-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(320%) skewX(-20deg); } }
 @keyframes lb-rise { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes lb-shimmer { 100% { transform: translateX(100%); } }
+@keyframes lb-bokeh {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: .9; }
+  100% { transform: translate3d(var(--drift, 0px), -110vh, 0) scale(1.15); opacity: 0; }
+}
+@keyframes lb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes lb-gradient-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.lb-bokeh { animation: lb-bokeh linear infinite; filter: blur(1px); }
+.lb-marquee { animation: lb-marquee 40s linear infinite; }
+.lb-gradient-pan { background-size: 200% 200%; animation: lb-gradient-pan 8s ease-in-out infinite; }
 
 .lb-drift { animation: lb-drift linear infinite; }
 .lb-twinkle { animation: lb-twinkle ease-in-out infinite; }
@@ -101,5 +112,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lb-drift, .lb-twinkle, .lb-window, .lb-beacon, .lb-float, .lb-glow, .lb-car, .lb-car-rev, .lb-glass-sweep, .lb-rise,
+  .lb-bokeh, .lb-marquee, .lb-gradient-pan,
   .skeleton-shimmer::after { animation: none !important; }
 }

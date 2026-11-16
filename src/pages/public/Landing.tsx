@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight, BarChart3, BellRing, Building2, CalendarCheck2, CheckCircle2, Clock, CloudCog, CreditCard, Database,
   FileText, Globe2, KeyRound, Lock, Mail, Menu, Network, Receipt, Scissors, ServerCog, ShieldCheck, Sparkles,
@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Skyline } from "@/components/landing/Skyline";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
@@ -82,21 +83,48 @@ function FloatingCard({ className, icon: Icon, title, sub, tone, delay }: { clas
   );
 }
 
+const ROTATING = ["salon", "barbershop", "tutoring", "repair shop", "studio", "clinic"];
+
+function RotatingWord() {
+  const [k, setK] = useState(0);
+  useEffect(() => { const t = setInterval(() => setK((v) => (v + 1) % ROTATING.length), 2400); return () => clearInterval(t); }, []);
+  return (
+    <span className="relative inline-flex justify-center overflow-hidden px-1 align-bottom">
+      <AnimatePresence mode="wait">
+        <motion.span key={ROTATING[k]} className="text-gradient lb-gradient-pan inline-block whitespace-nowrap"
+          initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }} animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+          exit={{ y: "-100%", opacity: 0, filter: "blur(8px)" }} transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}>
+          {ROTATING[k]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 function Hero() {
   const { session } = useAuth();
+  const words = "booked, billed & reminded on autopilot.".split(" ");
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
-      <Skyline />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_40%_at_50%_44%,rgba(5,8,22,.78),rgba(5,8,22,.35)_60%,transparent_100%)]" />
+      <PhotoBackdrop indicators />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_42%_at_50%_44%,rgba(5,8,22,.6),transparent_100%)]" />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-28 pb-48 md:pb-56">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
           className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-indigo-100 glass">
-          <Sparkles className="size-3.5 text-cyan-300" /> Native cloud automation · Supabase Edge Functions · Real email delivery
+          <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-emerald-400" /></span>
+          Live · Native cloud automation · Real email delivery
         </motion.div>
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-          className="mx-auto max-w-4xl text-center text-4xl font-bold leading-[1.05] text-white sm:text-6xl md:text-7xl">
-          Your business, <span className="text-gradient">running in the cloud</span> while you work.
-        </motion.h1>
+        <h1 className="mx-auto max-w-5xl text-center text-4xl font-bold leading-[1.08] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,.5)] sm:text-6xl md:text-7xl">
+          <motion.span className="block" initial={{ opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8 }}>
+            Your <RotatingWord />,
+          </motion.span>
+          <span className="block">
+            {words.map((w, idx) => (
+              <motion.span key={idx} className="mr-[0.25em] inline-block" initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.7, delay: 0.25 + idx * 0.08 }}>{w}</motion.span>
+            ))}
+          </span>
+        </h1>
         <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
           className="mx-auto mt-6 max-w-2xl text-center text-base text-indigo-100/80 sm:text-lg">
           Online bookings, staff calendars, PDF invoices, payments and automated confirmations, reminders and reports,
@@ -197,21 +225,125 @@ function Plans() {
   );
 }
 
+const SHOWCASE = [
+  { img: "/images/biz-salon.webp", icon: Scissors, title: "Hair & beauty salons", line: "Blow-dry · 45 min · ₹699", tag: "Reminders cut no-shows" },
+  { img: "/images/biz-barber.webp", icon: Scissors, title: "Barbershops", line: "Fade + beard · 30 min · ₹399", tag: "Walk-ins & online slots" },
+  { img: "/images/biz-tutor.webp", icon: GraduationCap, title: "Tutors & coaching", line: "Maths session · 60 min · ₹800", tag: "Recurring students" },
+  { img: "/images/biz-repair.webp", icon: Wrench, title: "Repair shops", line: "Screen replacement · ₹2,499", tag: "PDF invoices on completion" },
+  { img: "/images/biz-consultant.webp", icon: Briefcase, title: "Studios & consultants", line: "Strategy call · 30 min · ₹1,500", tag: "Daily revenue report" },
+];
+
+function TiltCard({ item, index }: { item: typeof SHOWCASE[number]; index: number }) {
+  const rx = useMotionValue(0), ry = useMotionValue(0), gx = useMotionValue(50), gy = useMotionValue(50);
+  const srx = useSpring(rx, { stiffness: 150, damping: 15 }), sry = useSpring(ry, { stiffness: 150, damping: 15 });
+  const glare = useTransform([gx, gy], ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,.28), transparent 55%)`);
+  return (
+    <motion.div {...reveal} transition={{ ...reveal.transition, delay: index * 0.08 }} style={{ perspective: 900 }}
+      className={cn("group", index === 0 && "md:row-span-2")}>
+      <motion.div
+        style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          ry.set((px - 0.5) * 14); rx.set((0.5 - py) * 12); gx.set(px * 100); gy.set(py * 100);
+        }}
+        onPointerLeave={() => { rx.set(0); ry.set(0); }}
+        className={cn("relative h-full overflow-hidden rounded-3xl bg-slate-900 shadow-xl shadow-slate-900/20", index === 0 ? "min-h-[420px] md:min-h-[540px]" : "min-h-[260px]")}>
+        <img src={item.img} alt={item.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent" />
+        <motion.div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: glare }} />
+        <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium text-white glass" style={{ transform: "translateZ(40px)" }}>
+          <item.icon className="size-3.5 text-cyan-300" /> {item.tag}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 p-5 text-white" style={{ transform: "translateZ(50px)" }}>
+          <h3 className={cn("font-bold", index === 0 ? "text-3xl" : "text-xl")}>{item.title}</h3>
+          <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm backdrop-blur-md transition group-hover:bg-white/20">
+            <CalendarCheck2 className="size-4 text-emerald-300" /> {item.line}
+            <ArrowRight className="ml-auto size-4 -translate-x-2 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function Showcase() {
+  return (
+    <section className="mx-auto max-w-6xl px-5 pt-24">
+      <motion.div {...reveal} className="mx-auto mb-12 max-w-2xl text-center">
+        <p className="text-sm font-semibold text-indigo-600">One platform, every local business</p>
+        <h2 className="mt-2 text-3xl font-bold md:text-5xl">Made for the shops on <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent">your street</span></h2>
+        <p className="mt-4 text-muted-foreground">Whatever you book by the hour, LocalBiz Cloud runs the calendar, the reminders and the invoices.</p>
+      </motion.div>
+      <div className="grid gap-5 md:grid-cols-3 md:grid-rows-2">
+        {SHOWCASE.map((s, i) => <TiltCard key={s.title} item={s} index={i} />)}
+      </div>
+    </section>
+  );
+}
+
+function CountUp({ to, suffix = "", prefix = "" }: { to: number; suffix?: string; prefix?: string }) {
+  const [v, setV] = useState(0);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!seen) return;
+    let raf = 0; const t0 = performance.now();
+    const step = (t: number) => { const p = Math.min(1, (t - t0) / 1600); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [seen, to]);
+  return <motion.span onViewportEnter={() => setSeen(true)} viewport={{ once: true }}>{prefix}{v.toLocaleString("en-IN")}{suffix}</motion.span>;
+}
+
+function Stats() {
+  const items = [
+    { n: 24, s: "/7", label: "Online booking, even while you sleep" },
+    { n: 6, s: "", label: "Automated email workflows" },
+    { n: 100, s: "%", label: "Tables protected by Row Level Security" },
+    { n: 0, s: "", label: "Double bookings: blocked by the database", zero: true },
+  ];
+  return (
+    <section className="mx-auto max-w-6xl px-5 pt-20">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-[#151046] to-slate-950 p-8 text-white md:p-12">
+        <img src="/images/hero-starry.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/90 to-indigo-950/40" />
+        <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((it, i) => (
+            <motion.div key={it.label} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }}>
+              <div className="font-display text-5xl font-bold text-gradient">{it.zero ? "0" : <CountUp to={it.n} suffix={it.s} />}</div>
+              <p className="mt-2 text-sm text-indigo-100/75">{it.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
       <Nav />
       <Hero />
 
-      <section className="relative z-10 -mt-6 px-5">
-        <motion.div {...reveal} className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-4 rounded-2xl border bg-white/80 px-6 py-5 text-sm text-slate-500 shadow-sm backdrop-blur">
-          <span className="font-medium text-slate-700">Built for</span>
-          {[[Scissors, "Salons & barbers"], [GraduationCap, "Tutors"], [Wrench, "Repair shops"], [Briefcase, "Consultants"], [Building2, "Studios & clinics"]].map(([I, t]) => {
-            const Icon = I as typeof Scissors;
-            return <span key={t as string} className="flex items-center gap-2"><Icon className="size-4 text-indigo-500" />{t as string}</span>;
-          })}
-        </motion.div>
+      <section className="relative z-10 -mt-6 overflow-hidden px-0">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border bg-white/80 py-4 shadow-sm backdrop-blur [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+          <div className="lb-marquee flex w-max gap-12 text-sm text-slate-500">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex gap-12" aria-hidden={dup === 1}>
+                {[[Scissors, "Hair salons"], [Scissors, "Barbershops"], [GraduationCap, "Tutors & coaching"], [Wrench, "Phone & laptop repair"],
+                  [Briefcase, "Consultants"], [Building2, "Studios & clinics"], [Sparkles, "Spas & beauty"], [CalendarCheck2, "Any appointment business"]].map(([I, t]) => {
+                  const Icon = I as typeof Scissors;
+                  return <span key={t as string} className="flex shrink-0 items-center gap-2 font-medium"><Icon className="size-4 text-indigo-500" />{t as string}</span>;
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
+
+      <Showcase />
+      <Stats />
 
       <section id="features" className="mx-auto max-w-6xl px-5 py-24">
         <motion.div {...reveal} className="mx-auto mb-14 max-w-2xl text-center">
@@ -298,7 +430,7 @@ export default function Landing() {
       <footer className="border-t py-10 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 md:flex-row">
           <Logo />
-          <p>Supabase · Cloudflare Pages · Resend · React. A Cloud Computing course project.</p>
+          <p>Supabase · Cloudflare Pages · Resend · React. A Cloud Computing course project. Photos: <a className="underline-offset-2 hover:underline" href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash</a></p>
           <p>© {new Date().getFullYear()} LocalBiz Cloud</p>
         </div>
       </footer>

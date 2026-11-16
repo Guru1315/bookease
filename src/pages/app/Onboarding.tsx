@@ -3,7 +3,7 @@ import { ArrowRight, Building2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Skyline } from "@/components/landing/Skyline";
+import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect } from "@/components/ui/input";
@@ -56,7 +56,7 @@ export default function Onboarding() {
 
   return (
     <div className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-10">
-      <Skyline intensity="soft" />
+      <PhotoBackdrop start={2} dim={0.6} />
       <motion.form onSubmit={submit} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
         className="relative z-10 w-full max-w-lg rounded-3xl bg-white/95 p-7 shadow-2xl shadow-black/40 backdrop-blur sm:p-9">
         <Logo />
