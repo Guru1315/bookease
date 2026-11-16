@@ -1,91 +1,103 @@
-# BookEase – Multi-tenant Appointment & Billing SaaS
+# LocalBiz Cloud
 
-Cloud Computing course project (Unit III – Access to Cloud).
-Small businesses sign up, get their own booking page and dashboard; customers book slots online.
+**Multi-tenant SaaS for appointment-based local businesses**: salons, barbershops, tutors, repair shops and consultants.
+Online booking, staff calendars, customers, PDF invoices, payments, analytics and **fully native cloud automation**
+(no n8n / Zapier / Make): PostgreSQL triggers + **Supabase Cron** → **Supabase Edge Functions** → **Resend** for real email.
 
-## Quick start
+> Cloud Computing course project. It demonstrates *Unit III: Access to Cloud* (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
-1. **Database** – create a free Supabase project, open the SQL editor, paste and run `schema.sql`.
-2. **Config** – `cp .env.example .env`, then fill in `DATABASE_URL` (Supabase → Project Settings → Database → Connection string) and a long random `JWT_SECRET`.
-3. **Run**
-   ```bash
-   npm install
-   npm start
-   ```
-4. Open http://localhost:3000
-   - Register a business (e.g. subdomain `glamsalon`), add a service.
-   - Customers book at http://localhost:3000/b/glamsalon
-   - In production, point a wildcard DNS record (`*.yourdomain.com`) at the app so each tenant gets `glamsalon.yourdomain.com`.
+| Layer | Technology |
+|---|---|
+| Frontend | React 18 · TypeScript · Tailwind CSS v4 · shadcn/ui (Radix) · Framer Motion · Recharts |
+| Hosting | Cloudflare Pages (global CDN, security headers in `public/_headers`) |
+| Auth | Supabase Auth, Google OAuth 2.0 with PKCE |
+| Database | Supabase PostgreSQL 17 with Row Level Security on every table |
+| Backend logic | Supabase Edge Functions (Deno) + PostgreSQL functions/triggers |
+| Scheduling | Supabase Cron (`pg_cron`) + `pg_net` |
+| Storage | Supabase Storage, private `invoices` bucket with signed URLs |
+| Email | Resend API (idempotent sends, Svix-verified delivery webhooks) |
+| Secrets | Supabase Vault + Edge Function secrets (never in the browser) |
 
-## Deploy to Render (free)
+## Architecture
 
-1. Push this folder to a GitHub repository (`.env` is git-ignored, so your secrets stay out).
-2. On render.com: **New → Blueprint**, pick the repo. Render reads `render.yaml`.
-3. Fill in the secret values when asked: `DATABASE_URL`, `SUPABASE_SERVICE_KEY`, `N8N_SECRET`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`. `JWT_SECRET` is generated for you.
-4. **Use the Supabase *Session pooler* connection string for `DATABASE_URL`** (Supabase → Connect → Session pooler). Render's free tier cannot reach Supabase's direct address (IPv6 only).
-5. After deploy, your app is at `https://bookease.onrender.com` (or similar). Customers book at `/b/<subdomain>`.
-
-Notes: the free plan sleeps after ~15 minutes idle (first request takes ~30 s to wake), so open the site a minute before a demo. Wildcard subdomains (`shop.yourdomain.com`) need a custom domain on a paid plan; the path-style `/b/<subdomain>` URLs work on the free plan.
-
-## Deploy to Vercel (alternative to Render)
-
-`api/index.js` exports the Express app as a serverless function and `vercel.json` routes every non-static request to it (files in `public/` are served directly).
-
-1. Vercel dashboard: **Add New -> Project**, import the `bookease` GitHub repo. Leave the framework preset on **Other** and the build settings empty.
-2. Under **Environment Variables** add: `DATABASE_URL`, `JWT_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `N8N_WEBHOOK_BASE`, `N8N_SECRET`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (same meaning as in `.env.example`).
-3. **`DATABASE_URL` must be Supabase's *Transaction pooler* string** (Supabase -> Connect -> Transaction pooler, port 6543). Serverless functions open many short connections, and the direct address is IPv6 only.
-4. Deploy. Customers book at `https://<your-app>.vercel.app/b/<subdomain>`.
-
-Serverless notes: each function instance keeps at most 2 database connections (`DB_POOL_MAX` overrides this); the first request after idle has a short cold start; and PDF invoices rely on `vercel.json` including pdfkit's font files, so test **Invoice PDF** once after deploying.
-
-## Project layout
-
-```
-schema.sql            PostgreSQL schema (tenant_id on every table)
-src/server.js         REST API (auth, services, slots, booking, dashboard)
-src/auth.js           JWT creation/verification, role checks
-src/billing.js        Razorpay order creation + signature verification + plan upgrade
-src/invoices.js       PDF invoice generation + Supabase Storage upload/signed URLs
-src/plans.js          Free / Pro / Business plan limits
-api/index.js          Vercel serverless entry (exports the Express app)
-vercel.json           Vercel routing and bundled files
-render.yaml           Render blueprint
-src/notify.js         Webhook calls to n8n
-public/index.html     Owner signup, login, dashboard
-public/book.html      Public customer booking page
+```mermaid
+flowchart LR
+  B[Browser · React SPA<br/>Cloudflare Pages] -- HTTPS + JWT --> API[Supabase REST / RPC<br/>PostgREST]
+  B -- OAuth PKCE --> AUTH[Supabase Auth · Google]
+  B -- JWT --> PDF[Edge Fn: invoice-pdf]
+  API --> DB[(PostgreSQL + RLS)]
+  DB -- trigger: outbox row --> NET[pg_net]
+  CRON[Supabase Cron · pg_cron] --> DB
+  CRON --> NET
+  NET -- x-automation-secret (Vault) --> EF[Edge Functions<br/>6 automation workers]
+  EF -- claim / finish RPC --> DB
+  EF -- PDF --> ST[(Storage · private bucket)]
+  EF -- Idempotency-Key --> RS[Resend API]
+  RS -- Svix-signed webhook --> WH[Edge Fn: resend-webhook] --> DB
 ```
 
-## Invoices (cloud object storage)
+**Exactly-once automation (transactional outbox):** every business event writes an `automation_logs` row *in the same
+transaction* (unique `dedupe_key`). `pg_net` pings the Edge Function after commit. The function *leases* the event
+(`automation_claim_*`), re-reads authoritative data, does the side effect with a stable **Resend Idempotency-Key**, and
+records the result (`automation_finish`). Transient failures retry with exponential backoff (2, 4, 8, 16 min, 5 attempts);
+then the administrator is alerted. A 5-minute sweeper re-dispatches anything a webhook missed.
 
-Mark an appointment **Done** on the dashboard, then click **Invoice PDF**. The backend builds the PDF (pdfkit), uploads it to the private `invoices` bucket in Supabase Storage under `<tenant_id>/<invoice_id>.pdf`, and returns a signed URL that expires after 10 minutes. Set `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` in `.env` (the service_role key is secret: server-side only).
+## Features
 
-## Plan upgrades (Razorpay, test mode)
+- **Roles**: SaaS administrator, business owner, staff (with billing / payment permissions), customer, all enforced by RLS.
+- **Booking**: public page `/b/:slug`, live slots from `get_available_slots`, race-safe double-booking prevention
+  (PostgreSQL `EXCLUDE USING gist` constraint), idempotent bookings, per-business timezone.
+- **Appointments**: week calendar + list, confirm / complete / no-show / cancel / reschedule, full status history.
+- **Billing**: invoices numbered per business, server-computed subtotal / discount / tax / total in integer minor units,
+  draft → issued → partially paid → paid / overdue / cancelled, tamper-proof billing fields, idempotent payments,
+  overpayment prevention, PDF generation, invoices are **never** marked paid by sending email.
+- **Automation** (6 Edge Functions): confirmation (+ cancellation / reschedule), 24h & 1h reminders,
+  invoice generation & delivery, overdue follow-ups, daily business report, error monitoring.
+- **Analytics**: today, upcoming, completed / cancelled, collected vs. invoiced, outstanding / overdue,
+  service performance, 12-month trend, email delivery & automation health.
+- **SaaS plans**: Free / Pro limits enforced by DB triggers; Pro trial (no live payment gateway yet).
+- **Admin console**: all businesses, suspend / activate, cron job status with manual run, failures.
 
-Owner clicks **Upgrade** -> `POST /api/billing/checkout` creates a Razorpay order (price comes from the server's `plans.js`, never the browser) and records it in `payments` -> Razorpay Checkout opens in the browser -> after payment the browser calls `POST /api/billing/verify` with the order id, payment id and signature -> the server recomputes the HMAC-SHA256 of `order_id|payment_id` with the key secret, and only if it matches does it mark the payment paid and switch the tenant's plan. Then it sends a `plan-upgraded` event to n8n.
+## Project structure
 
-Set `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` (test keys, start with `rzp_test_`) in `.env`. Test card: Razorpay lists test cards in its docs (use any future expiry and any CVV). No real money is charged in test mode.
+```
+src/                       React app (pages/, components/, lib/)
+supabase/migrations/       SQL migrations 18-22 (native automation, workflows, features, cron)
+supabase/functions/        Edge Function sources (TypeScript, shared modules in _shared/)
+supabase/tests/            End-to-end SQL test (runs in a rolled-back transaction)
+scripts/security-tests.mjs Black-box API security checks against the live project
+public/_headers, _redirects  Cloudflare Pages security headers + SPA routing
+docs/                      Architecture, deployment and testing guides
+```
 
-## Key design points (for the report / viva)
+## Quick start (local)
 
-- **Multi-tenancy**: shared database, shared schema, `tenant_id` on every row. The API takes `tenant_id` only from the verified JWT (owners) or the subdomain (public pages).
-- **Double-booking prevention**: per-tenant advisory lock + overlap check inside one transaction, plus a unique index on (tenant_id, starts_at) as a backstop.
-- **Plan limits**: Free = 20 bookings/month, enforced at booking time (HTTP 402 when exceeded).
-- **Security**: bcrypt password hashes, signed JWTs, role checks, parameterized SQL, HTML escaping in the UI.
-- **n8n integration**: the API POSTs events (`tenant-created`, `booking-created`, `appointment-completed`) to `N8N_WEBHOOK_BASE/<event>` with an `x-webhook-secret` header. Failures never block a booking.
+```bash
+npm install
+```
 
-## n8n webhook events
+```bash
+cp .env.example .env.local
+```
 
-| Event | Payload highlights | Suggested workflow |
+Fill `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (public values), then:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173. Full setup (Google OAuth, Resend, Cloudflare, GitHub): **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+## Tests
+
+| Test | How | Result |
 |---|---|---|
-| `booking-created` | customerEmail, service, startsAt, business | Send confirmation email |
-| `appointment-completed` | appointmentId, tenantId | Generate and email invoice |
-| `tenant-created` | tenant, ownerEmail | Welcome email, notify admin |
+| Database end-to-end (tenant isolation, double booking, idempotency, billing, plan limits, staff permissions, retries, cron) | `supabase/tests/integration_test.sql` in the SQL editor | 44 / 44 pass |
+| Public API security (anon key only) | `npm run test:security` | 29 / 29 pass |
+| Live pipeline: trigger → pg_net → Edge Function → claim → PDF → Storage → Resend | see [docs/TESTING.md](docs/TESTING.md) | verified |
 
-## Roadmap
+## Free-tier notes
 
-- [x] Phase 1: tenant signup, login, services, public booking, double-booking prevention, dashboard
-- [x] Phase 2a: PDF invoices stored in a private Supabase Storage bucket (signed download links)
-- [x] Phase 2b: test-mode Razorpay payment to upgrade a plan (signature-verified)
-- [x] Phase 3a: n8n workflows: booking confirmation, hourly reminders
-- [ ] Phase 3b: n8n payment webhook and daily owner summary
-- [ ] Phase 4: revenue chart, branding, deployment, report
+Supabase Free: 500 MB DB, 1 GB storage, 500k Edge Function invocations / month, projects pause after 7 days of
+inactivity. Resend Free: 3,000 emails / month, 100 / day, and only to your own address until a domain is verified.
+Cloudflare Pages Free: unlimited static requests, 500 builds / month. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#costs--quotas).
