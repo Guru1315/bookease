@@ -11,6 +11,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
 import { Switch } from "@/components/ui/misc";
 import { q, useQuery } from "@/hooks/use-query";
+import { useAuth } from "@/lib/auth";
 import { useCurrentBusiness } from "@/lib/business";
 import { friendlyError } from "@/lib/errors";
 import { fromMinor, money, toMinor } from "@/lib/format";
@@ -76,6 +77,8 @@ const TEMPLATES = [
 
 export default function Services() {
   const { business, isOwner } = useCurrentBusiness();
+  const { profile } = useAuth();
+  const canAdd = !!profile?.is_approver;
   const [params] = useSearchParams();
   const [editing, setEditing] = useState<Service | null>(null);
   const [open, setOpen] = useState(false);
@@ -98,20 +101,26 @@ export default function Services() {
   return (
     <div>
       <PageHeader title="Services" description="What customers can book, how long it takes and what it costs."
-        actions={isOwner && <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus /> Add service</Button>} />
+        actions={canAdd && <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus /> Add service</Button>} />
+      {!canAdd && (
+        <Card className="mb-6 flex gap-3 border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-900">
+          <Sparkles className="mt-0.5 size-4 shrink-0" />
+          <p>New services are added by the platform approver. {isOwner ? "You can still edit prices and switch your existing services on or off." : ""}</p>
+        </Card>
+      )}
       {params.get("welcome") && (
         <Card className="mb-6 flex flex-col gap-3 border-clay-200 bg-gradient-to-r from-clay-50 to-teal-50 p-5 md:flex-row md:items-center">
           <Sparkles className="size-6 shrink-0 text-clay-600" />
           <div className="flex-1"><p className="font-semibold">Welcome to LocalBiz Cloud!</p>
-            <p className="text-sm text-muted-foreground">Add your services, then share <b>/b/{business.slug}</b> so customers can book online.</p></div>
+            <p className="text-sm text-muted-foreground">The platform approver will add your services. Then share <b>/b/{business.slug}</b> so customers can book online.</p></div>
         </Card>
       )}
       <Card>
         {loading ? <TableSkeleton /> : error ? <div className="p-4"><ErrorState message={error} onRetry={reload} /></div>
           : data!.length === 0 ? (
             <div className="p-4">
-              <EmptyState icon={Wrench} title="No services yet" text="Add your first service, or start from a template."
-                action={isOwner && (
+              <EmptyState icon={Wrench} title="No services yet" text={canAdd ? "Add the first service, or start from a template." : "The platform approver hasn't added any services for this business yet."}
+                action={canAdd && (
                   <div className="flex flex-wrap justify-center gap-2">
                     {TEMPLATES.map((t) => <Button key={t.name} variant="outline" size="sm" onClick={() => addTemplate(t)}><Plus /> {t.name}</Button>)}
                   </div>

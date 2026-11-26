@@ -21,6 +21,7 @@ const MESSAGES: Record<string, string> = {
   CUSTOMER_NOT_FOUND: "Customer not found.",
   SERVICE_NOT_FOUND: "Service not found.",
   DISCOUNT_TOO_LARGE: "A discount cannot exceed the line amount.",
+  ONLY_APPROVER_CAN_CONFIRM: "Only the platform approver can accept appointments.",
   FORBIDDEN: "You do not have permission to do that.",
 };
 

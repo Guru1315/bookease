@@ -122,9 +122,9 @@ export default function BookingPage() {
             <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-100">
               <CheckCircle2 className="size-9 text-emerald-600" />
             </motion.div>
-            <h2 className="mt-5 text-2xl font-bold">You're booked!</h2>
+            <h2 className="mt-5 text-2xl font-bold">Request sent!</h2>
             <p className="mt-2 text-muted-foreground">{done.service} · {done.when}</p>
-            <p className="mt-1 text-sm text-muted-foreground">A confirmation email is being sent to {session?.user.email}.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Your booking is waiting for approval. We'll email {session?.user.email} as soon as it's accepted.</p>
             <div className="mt-6 flex justify-center gap-2">
               <Button asChild><Link to="/my">View my bookings</Link></Button>
               <Button variant="outline" onClick={() => { setDone(null); setSlot(null); setKey(idemKey("book")); }}>Book another</Button>
@@ -176,7 +176,7 @@ export default function BookingPage() {
                   <div className="flex justify-between"><dt className="text-muted-foreground">Price</dt><dd className="font-display font-semibold">{service ? money(service.price_minor, b.currency) : "—"}</dd></div>
                 </dl>
                 <Button className="mt-5 w-full" size="lg" variant="glow" disabled={!chosen || !service || busy} onClick={book}>
-                  {busy ? <Loader2 className="animate-spin" /> : <CalendarCheck2 />} {session ? "Confirm booking" : "Sign in with Google to book"}
+                  {busy ? <Loader2 className="animate-spin" /> : <CalendarCheck2 />} {session ? "Request booking" : "Sign in with Google to book"}
                 </Button>
                 <p className="mt-3 text-xs text-muted-foreground">Free cancellation up to {b.cancellation_window_hours} hours before. Pay at the venue.</p>
               </Card>

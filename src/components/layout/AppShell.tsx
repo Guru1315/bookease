@@ -1,5 +1,5 @@
 import {
-  Activity, BarChart3, Building2, CalendarDays, ChevronsUpDown, CreditCard, ExternalLink, FileText, Gauge, LogOut, Menu,
+  Activity, BarChart3, Building2, CalendarCheck, CalendarDays, ChevronsUpDown, CreditCard, ExternalLink, FileText, Gauge, LogOut, Menu,
   Plus, Settings, ShieldCheck, Sparkles, Ticket, UserRound, Users, Wrench, X, Contact,
 } from "lucide-react";
 import { useState } from "react";
@@ -95,6 +95,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <NavLink to="/my" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-card/60 hover:text-ink">
             <UserRound className="size-4 text-stone-400" /> My bookings
           </NavLink>
+          {profile?.is_approver && (
+            <NavLink to="/admin#approvals" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-clay-700 hover:bg-card/60">
+              <CalendarCheck className="size-4" /> Approvals & services
+            </NavLink>
+          )}
           {profile?.is_platform_admin && (
             <NavLink to="/admin" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-amber-800 hover:bg-card/60">
               <ShieldCheck className="size-4" /> Platform admin

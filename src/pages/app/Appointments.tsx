@@ -13,6 +13,7 @@ import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
 import { Table, TBody, TD, TH, THead, TR, Tabs, TabsList, TabsTrigger } from "@/components/ui/misc";
 import { q, useQuery } from "@/hooks/use-query";
+import { useAuth } from "@/lib/auth";
 import { useCurrentBusiness } from "@/lib/business";
 import { friendlyError } from "@/lib/errors";
 import {
@@ -57,7 +58,7 @@ function NewAppointmentDialog({ onClose, onCreated }: { onClose: () => void; onC
         p_business_id: business.id, p_customer_id: customerId, p_service_id: serviceId, p_starts_at: slot.slot_start,
         p_staff_member_id: staffId || slot.o_staff_id, p_notes: notes || null, p_idempotency_key: key,
       }));
-      toast.success("Appointment booked. A confirmation email is on its way.");
+      toast.success("Appointment created. It is waiting for approval; the customer is emailed once it is accepted.");
       onCreated(); onClose();
     } catch (e) { toast.error(friendlyError(e)); } finally { setBusy(false); }
   }
@@ -110,6 +111,8 @@ function NewAppointmentDialog({ onClose, onCreated }: { onClose: () => void; onC
 // ---------------------------------------------------------------- Appointment detail
 function AppointmentDetail({ appt, onClose, onChanged }: { appt: Appointment; onClose: () => void; onChanged: () => void }) {
   const { business, isOwner, canBill } = useCurrentBusiness();
+  const { profile } = useAuth();
+  const isApprover = !!profile?.is_approver;
   const tz = business.timezone;
   const [mode, setMode] = useState<"view" | "cancel" | "reschedule">("view");
   const [reason, setReason] = useState("");
@@ -162,7 +165,9 @@ function AppointmentDetail({ appt, onClose, onChanged }: { appt: Appointment; on
           <>
             {active && (
               <div className="flex flex-wrap gap-2">
-                {appt.status !== "confirmed" && <Button size="sm" variant="outline" disabled={!!busy} onClick={() => setStatus("confirmed")}><CheckCircle2 /> Confirm</Button>}
+                {appt.status !== "confirmed" && (isApprover
+                  ? <Button size="sm" variant="glow" disabled={!!busy} onClick={() => setStatus("confirmed")}><CheckCircle2 /> Accept</Button>
+                  : <span className="flex items-center rounded-full bg-amber-50 px-3 text-xs font-medium text-amber-800">Waiting for the platform approver to accept</span>)}
                 <Button size="sm" disabled={!!busy || !started} title={started ? "" : "Available once the appointment starts"} onClick={() => setStatus("completed")}>
                   {busy === "completed" ? <Loader2 className="animate-spin" /> : <CheckCircle2 />} Mark completed
                 </Button>

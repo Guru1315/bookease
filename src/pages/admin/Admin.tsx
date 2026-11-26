@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch, Table, TBody, TD, TH, THead, TR } from "@/components/ui/misc";
 import { q, useQuery } from "@/hooks/use-query";
+import { useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/errors";
 import { money, timeAgo, WORKFLOW_LABEL } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import type { AutomationLog, EmailLog } from "@/lib/types";
+import { AddServiceCard, ApprovalQueue } from "./ApproverPanel";
 
 interface Overview {
   businesses: number; active_businesses: number; users: number; appointments_30d: number; collected_30d: number;
@@ -23,6 +25,7 @@ interface Overview {
 const JOBS = ["appointment-reminders", "overdue-invoices", "daily-reports", "failure-monitor", "outbox-sweeper", "automation-cleanup"];
 
 export default function Admin() {
+  const { profile } = useAuth();
   const [busy, setBusy] = useState<string | null>(null);
   const { data, loading, error, reload } = useQuery(async () => ({
     overview: (await q(supabase.rpc("admin_platform_overview"))) as Overview,
@@ -53,6 +56,12 @@ export default function Admin() {
         </div>
       </header>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 md:px-8">
+        {profile?.is_approver && (
+          <div id="approvals" className="grid scroll-mt-6 gap-6 xl:grid-cols-[1.6fr_1fr]">
+            <ApprovalQueue onChanged={reload} />
+            <AddServiceCard />
+          </div>
+        )}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Businesses" value={`${o?.active_businesses ?? 0} / ${o?.businesses ?? 0}`} hint="active / total" icon={Building2} loading={loading} />
           <StatCard label="Users" value={o?.users ?? 0} icon={Users} tone="sky" loading={loading} hint={o ? Object.entries(o.plans).map(([k, v]) => `${v} ${k}`).join(" · ") : ""} />

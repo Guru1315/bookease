@@ -44,7 +44,7 @@ export default function Onboarding() {
       if (upErr) throw upErr;
       await refresh();
       select(id as string);
-      toast.success("Your business is ready! Add your first service.");
+      toast.success("Your business is ready! The platform approver will add your services.");
       navigate("/app/services?welcome=1", { replace: true });
     } catch (err) {
       toast.error(friendlyError(err));

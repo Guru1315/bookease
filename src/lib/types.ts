@@ -7,6 +7,8 @@ export type AutomationStatus = "pending" | "success" | "failed" | "retrying" | "
 export interface Profile {
   id: string; email: string | null; full_name: string | null; phone: string | null; avatar_url: string | null;
   is_platform_admin: boolean;
+  /** The one platform user who accepts appointments and adds services in every business. */
+  is_approver: boolean;
 }
 
 export interface Business {
