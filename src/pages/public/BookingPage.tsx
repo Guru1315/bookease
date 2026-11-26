@@ -3,7 +3,6 @@ import { CalendarCheck2, CheckCircle2, Clock, Loader2, MapPin, Phone, Store, Use
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { EmptyState } from "@/components/layout/Page";
 import { SlotPicker } from "@/components/SlotPicker";
@@ -95,19 +94,23 @@ export default function BookingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="relative isolate overflow-hidden">
-        <PhotoBackdrop start={3} interval={9000} dim={0.6} />
-        <div className="relative z-10 mx-auto max-w-5xl px-5 pt-6 pb-24">
-          <div className="flex items-center justify-between"><Logo dark />
-            {session ? <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white"><Link to="/my">My bookings</Link></Button> : null}
+      <section className="bg-warm border-b border-border/70">
+        <div className="mx-auto max-w-5xl px-5 pt-6 pb-24">
+          <div className="flex items-center justify-between"><Logo />
+            {session ? <Button asChild variant="outline"><Link to="/my">My bookings</Link></Button> : null}
           </div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-14 max-w-2xl">
-            <h1 className="text-4xl font-bold text-white md:text-5xl">{b.name}</h1>
-            {b.description && <p className="mt-3 text-indigo-100/80">{b.description}</p>}
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-indigo-100/80">
-              {b.address && <span className="flex items-center gap-1.5"><MapPin className="size-4" />{b.address}</span>}
-              {b.phone && <span className="flex items-center gap-1.5"><Phone className="size-4" />{b.phone}</span>}
-              <span className="flex items-center gap-1.5"><Clock className="size-4" />{tz}</span>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mt-12 flex items-start gap-5">
+            <span className="hidden size-20 shrink-0 place-items-center rounded-[1.75rem] bg-clay-600 font-display text-4xl font-semibold text-cream shadow-[0_12px_28px_-12px_rgb(189_77_43/.6)] sm:grid">
+              {b.name.slice(0, 1).toUpperCase()}
+            </span>
+            <div className="max-w-2xl">
+              <h1 className="text-4xl font-semibold text-ink md:text-5xl">{b.name}</h1>
+              {b.description && <p className="mt-3 text-lg text-stone-600">{b.description}</p>}
+              <div className="mt-5 flex flex-wrap gap-2 text-sm text-stone-700">
+                {b.address && <span className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1"><MapPin className="size-4 text-clay-600" />{b.address}</span>}
+                {b.phone && <span className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1"><Phone className="size-4 text-clay-600" />{b.phone}</span>}
+                <span className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1"><Clock className="size-4 text-clay-600" />{tz}</span>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -131,13 +134,13 @@ export default function BookingPage() {
           <>
             <Card className="min-w-0 space-y-6 p-5 md:p-6 lg:col-span-2">
               <div>
-                <h2 className="mb-3 font-semibold">1. Choose a service</h2>
+                <h2 className="mb-3 font-display text-xl font-semibold">1. Choose a service</h2>
                 {services.length === 0 ? <p className="text-sm text-muted-foreground">No services available yet.</p> : (
                   <div className="grid gap-2 sm:grid-cols-2">
                     {services.map((s) => (
                       <button key={s.id} onClick={() => { setServiceId(s.id); setSlot(null); }}
-                        className={cn("cursor-pointer rounded-xl border p-4 text-left transition hover:border-primary/50",
-                          s.id === serviceId && "border-primary bg-indigo-50/60 ring-2 ring-primary/20")}>
+                        className={cn("cursor-pointer rounded-2xl border bg-card p-4 text-left transition hover:border-primary/50",
+                          s.id === serviceId && "border-primary bg-clay-50 ring-2 ring-primary/20")}>
                         <div className="flex items-start justify-between gap-2"><span className="font-medium">{s.name}</span><span className="font-display font-semibold">{money(s.price_minor, b.currency)}</span></div>
                         <p className="mt-1 text-xs text-muted-foreground">{s.duration_minutes} min{s.description ? ` · ${s.description}` : ""}</p>
                       </button>
@@ -147,7 +150,7 @@ export default function BookingPage() {
               </div>
               {staff.length > 1 && (
                 <div>
-                  <h2 className="mb-3 font-semibold">2. Who would you like?</h2>
+                  <h2 className="mb-3 font-display text-xl font-semibold">2. Who would you like?</h2>
                   <div className="flex flex-wrap gap-2">
                     {[{ id: "", display_name: "Anyone available" }, ...staff].map((m) => (
                       <Button key={m.id} size="sm" variant={staffId === m.id ? "default" : "outline"} onClick={() => { setStaffId(m.id); setSlot(null); }}><User /> {m.display_name}</Button>
@@ -156,11 +159,11 @@ export default function BookingPage() {
                 </div>
               )}
               <div>
-                <h2 className="mb-3 font-semibold">{staff.length > 1 ? "3" : "2"}. Pick a time</h2>
+                <h2 className="mb-3 font-display text-xl font-semibold">{staff.length > 1 ? "3" : "2"}. Pick a time</h2>
                 <SlotPicker businessId={b.id} serviceId={serviceId || null} staffId={staffId || null} timezone={tz} value={chosen} onChange={(s) => { setSlot(s); if (s) setRestored(null); }} />
               </div>
               <div>
-                <h2 className="mb-2 font-semibold">Anything we should know? <span className="font-normal text-muted-foreground">(optional)</span></h2>
+                <h2 className="mb-2 font-display text-xl font-semibold">Anything we should know? <span className="font-normal text-muted-foreground">(optional)</span></h2>
                 <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} className="min-h-16" />
               </div>
             </Card>

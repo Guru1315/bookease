@@ -3,7 +3,6 @@ import { ArrowRight, Building2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect } from "@/components/ui/input";
@@ -55,15 +54,14 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-10">
-      <PhotoBackdrop start={2} dim={0.6} />
+    <div className="bg-warm flex min-h-[100svh] items-center justify-center px-4 py-10">
       <motion.form onSubmit={submit} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 w-full max-w-lg rounded-3xl bg-white/95 p-7 shadow-2xl shadow-black/40 backdrop-blur sm:p-9">
+        className="w-full max-w-lg rounded-[2rem] border bg-card p-7 shadow-[0_30px_60px_-30px_rgb(43_34_29/.35)] sm:p-9">
         <Logo />
         <div className="mt-6 flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white"><Building2 className="size-5" /></span>
+          <span className="grid size-11 place-items-center rounded-2xl bg-clay-100 text-clay-700"><Building2 className="size-5" /></span>
           <div>
-            <h1 className="text-2xl font-bold">Set up your business</h1>
+            <h1 className="text-3xl font-semibold">Set up your business</h1>
             <p className="text-sm text-muted-foreground">Hi {profile?.full_name?.split(" ")[0] ?? "there"}. This takes about a minute.</p>
           </div>
         </div>
@@ -74,9 +72,9 @@ export default function Onboarding() {
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="slug">Booking link</Label>
-            <div className="flex items-center rounded-lg border bg-muted/40 pl-3 text-sm text-muted-foreground focus-within:ring-[3px] focus-within:ring-ring/30">
+            <div className="flex items-center rounded-xl border border-input bg-muted/60 pl-3.5 text-sm text-muted-foreground focus-within:ring-[3px] focus-within:ring-ring/30">
               <span className="shrink-0">{window.location.host}/b/</span>
-              <input id="slug" className="h-9 min-w-0 flex-1 bg-transparent pr-3 text-foreground outline-none" value={effectiveSlug}
+              <input id="slug" className="h-10 min-w-0 flex-1 bg-transparent pr-3 text-foreground outline-none" value={effectiveSlug}
                 onChange={(e) => { setSlugEdited(true); setSlug(slugify(e.target.value)); }} placeholder="glow-studio" maxLength={50} />
             </div>
             <p className="text-xs text-muted-foreground">Lowercase letters, numbers and dashes. You can share this link with customers.</p>

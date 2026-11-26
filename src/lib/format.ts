@@ -84,11 +84,11 @@ export function timeAgo(iso: string): string {
 
 export const APPOINTMENT_STATUS: Record<string, { label: string; variant: BadgeVariant; dot: string }> = {
   pending: { label: "Pending", variant: "warning", dot: "bg-amber-500" },
-  confirmed: { label: "Confirmed", variant: "info", dot: "bg-sky-500" },
-  reschedule_requested: { label: "Reschedule requested", variant: "violet", dot: "bg-violet-500" },
+  confirmed: { label: "Confirmed", variant: "info", dot: "bg-teal-500" },
+  reschedule_requested: { label: "Reschedule requested", variant: "violet", dot: "bg-plum-500" },
   cancelled: { label: "Cancelled", variant: "danger", dot: "bg-red-500" },
   completed: { label: "Completed", variant: "success", dot: "bg-emerald-500" },
-  no_show: { label: "No-show", variant: "muted", dot: "bg-slate-400" },
+  no_show: { label: "No-show", variant: "muted", dot: "bg-stone-400" },
 };
 
 export const INVOICE_STATUS: Record<string, { label: string; variant: BadgeVariant }> = {

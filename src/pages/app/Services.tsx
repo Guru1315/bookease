@@ -100,8 +100,8 @@ export default function Services() {
       <PageHeader title="Services" description="What customers can book, how long it takes and what it costs."
         actions={isOwner && <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus /> Add service</Button>} />
       {params.get("welcome") && (
-        <Card className="mb-6 flex flex-col gap-3 border-indigo-200 bg-gradient-to-r from-indigo-50 to-cyan-50 p-5 md:flex-row md:items-center">
-          <Sparkles className="size-6 shrink-0 text-indigo-600" />
+        <Card className="mb-6 flex flex-col gap-3 border-clay-200 bg-gradient-to-r from-clay-50 to-teal-50 p-5 md:flex-row md:items-center">
+          <Sparkles className="size-6 shrink-0 text-clay-600" />
           <div className="flex-1"><p className="font-semibold">Welcome to LocalBiz Cloud!</p>
             <p className="text-sm text-muted-foreground">Add your services, then share <b>/b/{business.slug}</b> so customers can book online.</p></div>
         </Card>

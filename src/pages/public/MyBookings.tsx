@@ -99,7 +99,7 @@ export default function MyBookings() {
                   <ul className="divide-y">
                     {data!.invoices.map((i) => (
                       <li key={i.id} className="flex flex-wrap items-center gap-3 py-3">
-                        <FileText className="size-4 text-indigo-600" />
+                        <FileText className="size-4 text-clay-600" />
                         <div className="min-w-0 flex-1"><p className="font-medium">{i.invoice_number} · {i.businesses.name}</p>
                           <p className="text-xs text-muted-foreground">Due {fmtPlainDate(i.due_date)} · balance {money(i.total_minor - i.amount_paid_minor, i.currency)}</p></div>
                         <span className="font-semibold">{money(i.total_minor, i.currency)}</span>

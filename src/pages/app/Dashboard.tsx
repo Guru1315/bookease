@@ -44,16 +44,16 @@ export function RevenueChart({ data, currency }: { data: { month: string; invoic
     <ResponsiveContainer width="100%" height={260}>
       <AreaChart data={rows} margin={{ left: 0, right: 8, top: 8 }}>
         <defs>
-          <linearGradient id="gInv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6366f1" stopOpacity={0.35} /><stop offset="1" stopColor="#6366f1" stopOpacity={0} /></linearGradient>
-          <linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#10b981" stopOpacity={0.4} /><stop offset="1" stopColor="#10b981" stopOpacity={0} /></linearGradient>
+          <linearGradient id="gInv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d8643f" stopOpacity={0.35} /><stop offset="1" stopColor="#d8643f" stopOpacity={0} /></linearGradient>
+          <linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0d9488" stopOpacity={0.4} /><stop offset="1" stopColor="#0d9488" stopOpacity={0} /></linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-        <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} stroke="#64748b" />
-        <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="#64748b" width={56} tickFormatter={(v) => moneyCompact(v * 100, currency)} />
-        <Tooltip formatter={(v: number) => money(v * 100, currency)} contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0" }} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#e9dfd1" vertical={false} />
+        <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} stroke="#8a7a6f" />
+        <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="#8a7a6f" width={56} tickFormatter={(v) => moneyCompact(v * 100, currency)} />
+        <Tooltip formatter={(v: number) => money(v * 100, currency)} contentStyle={{ borderRadius: 12, border: "1px solid #e9dfd1" }} />
         <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-        <Area type="monotone" dataKey="Invoiced" stroke="#6366f1" strokeWidth={2} fill="url(#gInv)" />
-        <Area type="monotone" dataKey="Collected" stroke="#10b981" strokeWidth={2} fill="url(#gCol)" />
+        <Area type="monotone" dataKey="Invoiced" stroke="#d8643f" strokeWidth={2} fill="url(#gInv)" />
+        <Area type="monotone" dataKey="Collected" stroke="#0d9488" strokeWidth={2} fill="url(#gCol)" />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -120,7 +120,7 @@ export default function Dashboard() {
                         <div className="font-display text-base font-bold">{fmtTime(t.starts_at, tz)}</div>
                         <div className="text-xs text-muted-foreground">{fmtTime(t.ends_at, tz)}</div>
                       </div>
-                      <span className={`h-10 w-1 rounded-full ${APPOINTMENT_STATUS[t.status]?.dot ?? "bg-slate-300"}`} />
+                      <span className={`h-10 w-1 rounded-full ${APPOINTMENT_STATUS[t.status]?.dot ?? "bg-stone-300"}`} />
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-medium">{t.customer}</div>
                         <div className="truncate text-sm text-muted-foreground">{t.service} · with {t.staff}</div>
@@ -141,7 +141,7 @@ export default function Dashboard() {
                 <ol className="relative space-y-4 border-l pl-5">
                   {data!.recent_activity.map((r, i) => (
                     <li key={i} className="relative">
-                      <span className={`absolute top-1.5 -left-[25px] size-2.5 rounded-full ring-4 ring-background ${APPOINTMENT_STATUS[r.to]?.dot ?? "bg-slate-300"}`} />
+                      <span className={`absolute top-1.5 -left-[25px] size-2.5 rounded-full ring-4 ring-background ${APPOINTMENT_STATUS[r.to]?.dot ?? "bg-stone-300"}`} />
                       <p className="text-sm"><span className="font-medium">{r.customer}</span> · {r.service}</p>
                       <p className="text-xs text-muted-foreground">{r.from ? `${APPOINTMENT_STATUS[r.from]?.label} → ` : "Booked as "}{APPOINTMENT_STATUS[r.to]?.label} · {timeAgo(r.at)}</p>
                     </li>
@@ -171,7 +171,7 @@ export default function Dashboard() {
                   <div className="flex justify-between text-sm"><span className="truncate font-medium">{s.service}</span>
                     <span className="text-muted-foreground">{s.bookings} booked{s.revenue_minor != null && ` · ${money(s.revenue_minor, cur)}`}</span></div>
                   <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500" style={{ width: `${(s.bookings / max) * 100}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-clay-500 to-clay-400" style={{ width: `${(s.bookings / max) * 100}%` }} />
                   </div>
                 </div>
               );
@@ -188,14 +188,14 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent className="grid gap-6 md:grid-cols-3">
             <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-medium"><MailCheck className="size-4 text-indigo-500" /> Email delivery</p>
+              <p className="mb-2 flex items-center gap-2 text-sm font-medium"><MailCheck className="size-4 text-clay-500" /> Email delivery</p>
               <div className="flex flex-wrap gap-2">
                 {Object.keys(data.emails_30d ?? {}).length === 0 ? <span className="text-sm text-muted-foreground">No emails yet</span>
                   : Object.entries(data.emails_30d!).map(([k, v]) => <span key={k} className="flex items-center gap-1.5"><StatusBadge kind="email" status={k} /><span className="text-sm font-semibold">{v}</span></span>)}
               </div>
             </div>
             <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-medium"><Clock className="size-4 text-indigo-500" /> Automation runs</p>
+              <p className="mb-2 flex items-center gap-2 text-sm font-medium"><Clock className="size-4 text-clay-500" /> Automation runs</p>
               <div className="flex flex-wrap gap-2">
                 {Object.keys(data.automation_7d ?? {}).length === 0 ? <span className="text-sm text-muted-foreground">No runs yet</span>
                   : Object.entries(data.automation_7d!).map(([k, v]) => <span key={k} className="flex items-center gap-1.5"><StatusBadge kind="automation" status={k} /><span className="text-sm font-semibold">{v}</span></span>)}

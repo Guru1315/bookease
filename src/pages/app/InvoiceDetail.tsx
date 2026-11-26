@@ -158,7 +158,7 @@ export default function InvoiceDetail() {
               <div className="flex justify-between"><span className="text-muted-foreground">Tax ({inv.tax_rate_bps / 100}%)</span><span>{money(inv.tax_minor, cur)}</span></div>
               <div className="flex justify-between border-t pt-1.5 text-base font-bold"><span>Total</span><span>{money(inv.total_minor, cur)}</span></div>
               <div className="flex justify-between text-emerald-600"><span>Paid</span><span>{money(inv.amount_paid_minor, cur)}</span></div>
-              <div className="flex justify-between rounded-lg bg-indigo-50 px-2 py-1.5 font-semibold text-indigo-900"><span>Balance due</span><span>{money(balance, cur)}</span></div>
+              <div className="flex justify-between rounded-lg bg-clay-50 px-2 py-1.5 font-semibold text-clay-900"><span>Balance due</span><span>{money(balance, cur)}</span></div>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">All totals are calculated by PostgreSQL triggers. Billing fields cannot be edited directly.</p>
           </CardContent>

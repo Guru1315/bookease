@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import { FullPageLoader, RequireAdmin, RequireAuth, RequireBusiness } from "./components/layout/Guards";
-import { Skyline } from "./components/landing/Skyline";
 import { Button } from "./components/ui/button";
 import Landing from "./pages/public/Landing";
 
@@ -28,11 +27,10 @@ const Admin = lazy(() => import("./pages/admin/Admin"));
 
 function NotFound() {
   return (
-    <div className="relative isolate grid min-h-screen place-items-center overflow-hidden px-6 text-center">
-      <Skyline intensity="soft" />
-      <div className="relative z-10">
-        <p className="font-display text-8xl font-bold text-white/90">404</p>
-        <p className="mt-3 text-indigo-100/80">This street doesn't exist in our city.</p>
+    <div className="bg-warm grid min-h-screen place-items-center px-6 text-center">
+      <div>
+        <p className="font-display text-9xl font-semibold text-clay-600 italic">404</p>
+        <p className="mt-3 text-lg text-stone-600">This shop isn't on our street. Let's get you back.</p>
         <Button asChild variant="glow" className="mt-6"><Link to="/">Take me home</Link></Button>
       </div>
     </div>

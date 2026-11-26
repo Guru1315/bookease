@@ -173,7 +173,7 @@ function AppointmentDetail({ appt, onClose, onChanged }: { appt: Appointment; on
             )}
             {extra?.invoice && (
               <Link to={`/app/invoices/${extra.invoice.id}`} className="flex items-center gap-2 rounded-lg border p-3 text-sm hover:bg-muted/50">
-                <FileText className="size-4 text-indigo-600" /> Invoice {extra.invoice.invoice_number} <StatusBadge kind="invoice" status={extra.invoice.status} />
+                <FileText className="size-4 text-clay-600" /> Invoice {extra.invoice.invoice_number} <StatusBadge kind="invoice" status={extra.invoice.status} />
               </Link>
             )}
             <div>
@@ -240,8 +240,8 @@ function WeekCalendar({ appts, weekStart, tz, onOpen }: { appts: Appointment[]; 
           ))}
         </div>
         {days.map((d) => (
-          <div key={d} className={cn("relative border-l", d === today && "bg-indigo-50/40")} style={{ height }}>
-            {Array.from({ length: END_H - START_H }, (_, i) => <div key={i} className="absolute inset-x-0 border-t border-dashed border-slate-200" style={{ top: i * 60 * PX_PER_MIN }} />)}
+          <div key={d} className={cn("relative border-l", d === today && "bg-clay-50/40")} style={{ height }}>
+            {Array.from({ length: END_H - START_H }, (_, i) => <div key={i} className="absolute inset-x-0 border-t border-dashed border-stone-200" style={{ top: i * 60 * PX_PER_MIN }} />)}
             {(byDay[d] ?? []).map((a) => {
               const top = Math.max(0, (minutesOfDay(a.starts_at, tz) - START_H * 60) * PX_PER_MIN);
               const h = Math.max(22, ((new Date(a.ends_at).getTime() - new Date(a.starts_at).getTime()) / 60000) * PX_PER_MIN);
@@ -249,8 +249,8 @@ function WeekCalendar({ appts, weekStart, tz, onOpen }: { appts: Appointment[]; 
               return (
                 <button key={a.id} onClick={() => onOpen(a)}
                   className={cn("absolute inset-x-1 cursor-pointer overflow-hidden rounded-lg border-l-4 px-2 py-1 text-left text-xs shadow-sm transition hover:z-10 hover:shadow-md",
-                    cancelled ? "border-slate-300 bg-slate-100 text-slate-400 line-through" : a.status === "completed" ? "border-emerald-500 bg-emerald-50 text-emerald-900"
-                      : a.status === "reschedule_requested" ? "border-violet-500 bg-violet-50 text-violet-900" : a.status === "pending" ? "border-amber-500 bg-amber-50 text-amber-900" : "border-indigo-500 bg-indigo-50 text-indigo-900")}
+                    cancelled ? "border-stone-300 bg-stone-100 text-stone-400 line-through" : a.status === "completed" ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                      : a.status === "reschedule_requested" ? "border-plum-500 bg-plum-50 text-plum-900" : a.status === "pending" ? "border-amber-500 bg-amber-50 text-amber-900" : "border-clay-500 bg-clay-50 text-clay-900")}
                   style={{ top, height: h }}>
                   <div className="truncate font-semibold">{fmtTime(a.starts_at, tz)} {a.customers?.full_name}</div>
                   <div className="truncate opacity-80">{a.services?.name}</div>

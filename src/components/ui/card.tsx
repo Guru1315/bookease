@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("bg-card text-card-foreground rounded-xl border shadow-sm", className)} {...props} />;
+  return <div className={cn("bg-card text-card-foreground rounded-2xl border shadow-[0_1px_2px_rgb(43_34_29/.04),0_4px_16px_-8px_rgb(43_34_29/.08)]", className)} {...props} />;
 }
 export function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("flex flex-col gap-1.5 p-5 pb-3", className)} {...props} />;

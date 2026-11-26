@@ -115,7 +115,7 @@ export default function Team() {
                 {data!.members.map((m) => (
                   <li key={m.id} className={`flex flex-col gap-3 p-4 lg:flex-row lg:items-center ${m.is_active ? "" : "opacity-60"}`}>
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 font-bold text-white">{(m.display_name ?? "?").slice(0, 1)}</span>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-clay-500 to-clay-400 font-bold text-white">{(m.display_name ?? "?").slice(0, 1)}</span>
                       <div className="min-w-0">
                         <p className="flex items-center gap-2 font-medium">{m.display_name}{m.role === "owner" ? <Badge variant="violet"><Crown /> Owner</Badge> : <Badge variant="muted">Staff</Badge>}{!m.is_active && <Badge variant="danger">Deactivated</Badge>}</p>
                         <p className="truncate text-sm text-muted-foreground">{m.email}</p>

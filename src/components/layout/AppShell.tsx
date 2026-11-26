@@ -38,15 +38,15 @@ function BusinessSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left transition hover:bg-white/10 cursor-pointer">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 text-sm font-bold text-white">
+        <button className="flex w-full items-center gap-3 rounded-2xl border bg-card px-3 py-2.5 text-left shadow-xs transition hover:border-clay-200 cursor-pointer">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-clay-600 font-display text-base font-semibold text-cream">
             {business?.name.slice(0, 1).toUpperCase()}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold text-white">{business?.name}</span>
-            <span className="block truncate text-xs text-indigo-200/60">/{business?.slug}</span>
+            <span className="block truncate text-sm font-semibold text-ink">{business?.name}</span>
+            <span className="block truncate text-xs text-muted-foreground">/{business?.slug}</span>
           </span>
-          <ChevronsUpDown className="size-4 text-indigo-200/60" />
+          <ChevronsUpDown className="size-4 text-stone-400" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-64" align="start">
@@ -70,53 +70,47 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { profile } = useAuth();
   return (
     <div className="flex h-full flex-col">
-      <div className="px-4 pt-5 pb-4"><Logo dark to="/app" /></div>
+      <div className="px-5 pt-5 pb-5"><Logo to="/app" /></div>
       <div className="px-3"><BusinessSwitcher /></div>
       <nav className="mt-5 flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Main">
         {nav.map((i) => (
           <NavLink key={i.to} to={i.to} end={i.to === "/app"} onClick={onNavigate}
-            className={({ isActive }) => cn("group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
-              isActive ? "bg-white/12 text-white shadow-inner shadow-white/5" : "text-indigo-100/70 hover:bg-white/6 hover:text-white")}>
+            className={({ isActive }) => cn("group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition",
+              isActive ? "bg-card text-ink shadow-[0_1px_3px_rgb(43_34_29/.08)]" : "text-stone-600 hover:bg-card/60 hover:text-ink")}>
             {({ isActive }) => (
               <>
-                <i.icon className={cn("size-4", isActive ? "text-cyan-300" : "text-indigo-200/50 group-hover:text-indigo-100")} />
+                <i.icon className={cn("size-4", isActive ? "text-clay-600" : "text-stone-400 group-hover:text-stone-600")} />
                 {i.label}
               </>
             )}
           </NavLink>
         ))}
-        <div className="mt-4 border-t border-white/10 pt-4">
+        <div className="mt-4 border-t border-border pt-4">
           {business && (
             <a href={`/b/${business.slug}`} target="_blank" rel="noreferrer"
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-indigo-100/70 hover:bg-white/6 hover:text-white">
-              <ExternalLink className="size-4 text-indigo-200/50" /> Public booking page
+              className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-card/60 hover:text-ink">
+              <ExternalLink className="size-4 text-stone-400" /> Public booking page
             </a>
           )}
-          <NavLink to="/my" onClick={onNavigate} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-indigo-100/70 hover:bg-white/6 hover:text-white">
-            <UserRound className="size-4 text-indigo-200/50" /> My bookings
+          <NavLink to="/my" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-card/60 hover:text-ink">
+            <UserRound className="size-4 text-stone-400" /> My bookings
           </NavLink>
           {profile?.is_platform_admin && (
-            <NavLink to="/admin" onClick={onNavigate} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-amber-200/90 hover:bg-white/6 hover:text-amber-100">
+            <NavLink to="/admin" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-amber-800 hover:bg-card/60">
               <ShieldCheck className="size-4" /> Platform admin
             </NavLink>
           )}
         </div>
       </nav>
-      {/* tiny skyline motif */}
-      <div className="relative mx-3 mb-3 mt-2 h-16 overflow-hidden rounded-xl bg-gradient-to-t from-indigo-900/60 to-transparent">
-        <svg viewBox="0 0 240 64" className="absolute bottom-0 w-full" aria-hidden="true">
-          {[[4, 30], [22, 44], [44, 22], [60, 52], [84, 34], [104, 58], [126, 26], [146, 46], [170, 38], [190, 54], [214, 30]].map(([x, h], i) => (
-            <g key={i}>
-              <rect x={x} y={64 - h} width={18} height={h} fill="#1e1b4b" />
-              {Array.from({ length: Math.floor(h / 9) }).map((_, k) => (
-                <rect key={k} x={x + 4 + (k % 2) * 6} y={64 - h + 5 + k * 8} width={3} height={3} fill={k % 3 ? "#fde68a" : "#a5f3fc"}
-                  className="lb-window" style={{ animationDuration: `${3 + ((i + k) % 5)}s`, ["--o" as string]: 0.8 } as React.CSSProperties} />
-              ))}
-            </g>
-          ))}
-        </svg>
-        <Sparkles className="absolute top-2 right-2 size-3.5 text-cyan-300/60" />
-      </div>
+      {business && (
+        <div className="mx-3 mb-4 rounded-2xl border border-clay-200/70 bg-clay-50 p-4">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-clay-800"><Sparkles className="size-4" /> Share your page</p>
+          <p className="mt-1 text-xs leading-relaxed text-stone-600">Post your booking link on WhatsApp or Instagram so customers can book themselves.</p>
+          <a href={`/b/${business.slug}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-clay-700 hover:underline">
+            /b/{business.slug} <ExternalLink className="size-3" />
+          </a>
+        </div>
+      )}
     </div>
   );
 }
@@ -128,10 +122,10 @@ function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex items-center gap-2 rounded-full border bg-white py-1 pr-3 pl-1 text-sm shadow-xs transition hover:bg-muted cursor-pointer" aria-label="Account menu">
+        <button className="flex items-center gap-2 rounded-full border bg-card py-1 pr-3 pl-1 text-sm shadow-xs transition hover:bg-muted cursor-pointer" aria-label="Account menu">
           {profile?.avatar_url
             ? <img src={profile.avatar_url} alt="" className="size-7 rounded-full" referrerPolicy="no-referrer" />
-            : <span className="grid size-7 place-items-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">{name.slice(0, 1)}</span>}
+            : <span className="grid size-7 place-items-center rounded-full bg-clay-100 text-xs font-bold text-clay-700">{name.slice(0, 1)}</span>}
           <span className="hidden max-w-36 truncate font-medium sm:block">{name}</span>
         </button>
       </DropdownMenuTrigger>
@@ -150,21 +144,21 @@ export function AppShell() {
   const [open, setOpen] = useState(false);
   const { business, membership } = useBusiness();
   return (
-    <div className="min-h-screen bg-[radial-gradient(80%_50%_at_100%_0%,rgba(99,102,241,.06),transparent)]">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 bg-gradient-to-b from-[#0b1026] via-[#0f1335] to-[#141045] lg:block">
+    <div className="min-h-screen bg-background">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-sand/60 lg:block">
         <SidebarContent />
       </aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-gradient-to-b from-[#0b1026] to-[#141045] shadow-2xl">
-            <button className="absolute top-5 right-3 rounded-md p-1 text-white/70 hover:text-white cursor-pointer" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
+          <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <aside className="absolute inset-y-0 left-0 w-72 bg-[#f6efe4] shadow-2xl">
+            <button className="absolute top-5 right-3 rounded-full p-1 text-stone-500 hover:text-ink cursor-pointer" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
             <SidebarContent onNavigate={() => setOpen(false)} />
           </aside>
         </div>
       )}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl md:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur-xl md:px-8">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></Button>
           <Link to="/app" className="lg:hidden"><LogoMark className="size-7" /></Link>
           <div className="min-w-0 flex-1">

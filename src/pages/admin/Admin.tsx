@@ -43,12 +43,12 @@ export default function Admin() {
   if (error) return <div className="p-8"><ErrorState message={error} onRetry={reload} /></div>;
   const o = data?.overview;
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="bg-gradient-to-r from-[#0b1026] to-[#1e1b4b] px-4 py-5 text-white md:px-8">
+    <div className="min-h-screen bg-background">
+      <header className="bg-forest px-4 py-5 text-cream md:px-8">
         <div className="mx-auto flex max-w-7xl items-center gap-3">
-          <Link to="/app" className="rounded-lg p-1.5 hover:bg-white/10" aria-label="Back to app"><ArrowLeft className="size-5" /></Link>
-          <ShieldCheck className="size-6 text-amber-300" />
-          <div><h1 className="text-lg font-bold">Platform administration</h1><p className="text-xs text-indigo-200/70">SaaS-wide view · every action here is checked by the database</p></div>
+          <Link to="/app" className="rounded-full p-1.5 hover:bg-white/10" aria-label="Back to app"><ArrowLeft className="size-5" /></Link>
+          <ShieldCheck className="size-6 text-clay-300" />
+          <div><h1 className="text-xl font-semibold">Platform administration</h1><p className="text-xs text-cream/70">SaaS-wide view · every action here is checked by the database</p></div>
           <Button variant="ghost" className="ml-auto text-white hover:bg-white/10 hover:text-white" onClick={reload}><RefreshCw /> Refresh</Button>
         </div>
       </header>

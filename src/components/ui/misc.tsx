@@ -43,7 +43,7 @@ export function Tooltip({ content, children }: { content: React.ReactNode; child
     <TooltipPrimitive.Root delayDuration={200}>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
       <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content sideOffset={6} className="z-50 max-w-xs rounded-md bg-slate-900 px-2.5 py-1.5 text-xs text-white shadow-md">
+        <TooltipPrimitive.Content sideOffset={6} className="z-50 max-w-xs rounded-md bg-ink px-2.5 py-1.5 text-xs text-white shadow-md">
           {content}
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
@@ -52,7 +52,7 @@ export function Tooltip({ content, children }: { content: React.ReactNode; child
 }
 
 export function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("skeleton-shimmer rounded-md bg-slate-200/70", className)} {...props} />;
+  return <div className={cn("skeleton-shimmer rounded-md bg-stone-200/70", className)} {...props} />;
 }
 
 export function Table({ className, ...props }: React.ComponentProps<"table">) {

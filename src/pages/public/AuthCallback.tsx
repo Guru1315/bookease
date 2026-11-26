@@ -26,7 +26,7 @@ export default function AuthCallback() {
   }, [navigate, params]);
 
   return (
-    <div className="grid min-h-screen place-items-center bg-[#050816] text-indigo-100">
+    <div className="grid min-h-screen place-items-center bg-warm text-stone-600">
       <div className="flex items-center gap-3"><Loader2 className="size-5 animate-spin" /> {msg}</div>
     </div>
   );

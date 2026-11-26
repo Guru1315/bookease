@@ -25,7 +25,7 @@ function Meter({ label, used, limit }: { label: string; used: number; limit: num
     <div>
       <div className="flex justify-between text-sm"><span>{label}</span><span className="font-medium">{used} / {limit.toLocaleString("en-IN")}</span></div>
       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-        <div className={`h-full rounded-full ${pct >= 90 ? "bg-red-500" : pct >= 70 ? "bg-amber-500" : "bg-gradient-to-r from-indigo-500 to-cyan-500"}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full ${pct >= 90 ? "bg-red-500" : pct >= 70 ? "bg-amber-500" : "bg-gradient-to-r from-clay-500 to-clay-400"}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
@@ -73,9 +73,9 @@ export default function Subscription() {
         {data?.plans.map((p) => {
           const current = u?.plan === p.plan;
           return (
-            <Card key={p.plan} className={p.plan === "pro" ? "border-indigo-300 shadow-lg shadow-indigo-500/10" : ""}>
+            <Card key={p.plan} className={p.plan === "pro" ? "border-clay-300 shadow-lg shadow-clay-500/10" : ""}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">{p.plan === "pro" && <Crown className="size-4 text-violet-600" />}{p.display_name}{current && <Badge variant="success">Current</Badge>}</CardTitle>
+                <CardTitle className="flex items-center gap-2">{p.plan === "pro" && <Crown className="size-4 text-plum-600" />}{p.display_name}{current && <Badge variant="success">Current</Badge>}</CardTitle>
                 <CardDescription><span className="font-display text-3xl font-bold text-foreground">{money(p.price_minor, "INR")}</span> / month</CardDescription>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">

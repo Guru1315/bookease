@@ -7,7 +7,7 @@ import { money } from "@/lib/format";
 import { CircleDollarSign, FileWarning, Percent, Receipt } from "lucide-react";
 import { RevenueChart, useDashboard } from "./Dashboard";
 
-const COLORS = ["#6366f1", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899"];
+const COLORS = ["#d8643f", "#0d9488", "#0d9488", "#d97706", "#dc2626", "#874368", "#a16207"];
 
 export default function Reports() {
   const { business } = useCurrentBusiness();
@@ -43,14 +43,14 @@ export default function Reports() {
             {loading ? <Skeleton className="h-64" /> : (
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={data!.services.map((s) => ({ name: s.service, Completed: s.completed, Cancelled: s.cancelled, Other: Math.max(0, s.bookings - s.completed - s.cancelled) }))}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e9dfd1" />
                   <XAxis dataKey="name" fontSize={12} tickLine={false} axisLine={false} interval={0} tickFormatter={(v: string) => (v.length > 12 ? `${v.slice(0, 11)}…` : v)} />
                   <YAxis allowDecimals={false} fontSize={12} tickLine={false} axisLine={false} width={30} />
                   <Tooltip contentStyle={{ borderRadius: 12 }} />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Completed" stackId="a" fill="#10b981" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="Other" name="Upcoming / other" stackId="a" fill="#6366f1" />
-                  <Bar dataKey="Cancelled" stackId="a" fill="#f43f5e" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Completed" stackId="a" fill="#0d9488" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="Other" name="Upcoming / other" stackId="a" fill="#d8643f" />
+                  <Bar dataKey="Cancelled" stackId="a" fill="#dc2626" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -63,7 +63,7 @@ export default function Reports() {
               <ResponsiveContainer width="100%" height={260}>
                 <PieChart>
                   <Pie data={outcome} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={3}>
-                    {outcome.map((_, i) => <Cell key={i} fill={[COLORS[2], COLORS[4], "#94a3b8"][i]} />)}
+                    {outcome.map((_, i) => <Cell key={i} fill={[COLORS[2], COLORS[4], "#a8a29e"][i]} />)}
                   </Pie>
                   <Tooltip /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
                 </PieChart>

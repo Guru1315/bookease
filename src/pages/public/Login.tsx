@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Loader2, Lock, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { PhotoBackdrop } from "@/components/landing/PhotoBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -26,29 +25,40 @@ export default function Login() {
   if (!loading && session) return <Navigate to={next.startsWith("/") ? next : "/app"} replace />;
 
   return (
-    <div className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-4">
-      <PhotoBackdrop start={1} dim={0.62} />
-      <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6 }}
-        className="relative z-10 w-full max-w-md rounded-3xl p-8 shadow-2xl shadow-black/40 glass sm:p-10">
-        <Logo dark />
-        <h1 className="mt-8 text-3xl font-bold text-white">Welcome back</h1>
-        <p className="mt-2 text-sm text-indigo-100/75">Sign in to manage bookings, invoices and your team, or to view your own appointments.</p>
-        <Button size="lg" className="mt-8 w-full bg-white text-slate-900 shadow-lg hover:bg-indigo-50" disabled={busy}
-          onClick={async () => {
-            setBusy(true); setError(null);
-            try { await signInWithGoogle(next); } catch (e) { setError(friendlyError(e)); setBusy(false); }
-          }}>
-          {busy ? <Loader2 className="animate-spin" /> : <GoogleIcon />} Continue with Google
-        </Button>
-        {error && <p role="alert" className="mt-4 rounded-lg bg-red-500/15 px-3 py-2 text-sm text-red-100">{error}</p>}
-        <div className="mt-8 space-y-2 text-xs text-indigo-100/70">
-          <p className="flex items-center gap-2"><ShieldCheck className="size-4 text-emerald-300" /> OAuth 2.0 with PKCE. We never see your Google password.</p>
-          <p className="flex items-center gap-2"><Lock className="size-4 text-cyan-300" /> Your data is isolated per business with Row Level Security.</p>
+    <div className="grid min-h-[100svh] bg-background lg:grid-cols-2">
+      <div className="bg-warm flex flex-col px-6 py-6 sm:px-10">
+        <Logo />
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+          className="mx-auto my-auto w-full max-w-sm py-12">
+          <h1 className="text-4xl font-semibold text-ink">Welcome <span className="italic text-clay-600">back</span></h1>
+          <p className="mt-3 text-stone-600">Sign in to manage bookings, invoices and your team, or to view your own appointments.</p>
+          <Button size="lg" variant="outline" className="mt-8 w-full bg-card" disabled={busy}
+            onClick={async () => {
+              setBusy(true); setError(null);
+              try { await signInWithGoogle(next); } catch (e) { setError(friendlyError(e)); setBusy(false); }
+            }}>
+            {busy ? <Loader2 className="animate-spin" /> : <GoogleIcon />} Continue with Google
+          </Button>
+          {error && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+          <div className="mt-8 space-y-3 rounded-2xl border bg-card/70 p-4 text-sm text-stone-600">
+            <p className="flex items-start gap-2.5"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-teal-600" /> OAuth 2.0 with PKCE. We never see your Google password.</p>
+            <p className="flex items-start gap-2.5"><Lock className="mt-0.5 size-4 shrink-0 text-teal-600" /> Your data is isolated per business with Row Level Security.</p>
+          </div>
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            <Link to="/" className="font-medium underline-offset-4 hover:text-clay-700 hover:underline">← Back to home</Link>
+          </p>
+        </motion.div>
+      </div>
+      <div className="relative hidden p-4 lg:block">
+        <div className="relative h-full overflow-hidden rounded-[2.5rem]">
+          <img src="/images/biz-barber.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-10 text-cream">
+            <p className="font-display text-3xl leading-snug font-medium">Your calendar, reminders and invoices, <span className="italic text-clay-200">all in one friendly place.</span></p>
+            <p className="mt-3 text-sm text-cream/75">For salons, barbers, tutors, repair shops and consultants.</p>
+          </div>
         </div>
-        <p className="mt-8 text-center text-xs text-indigo-100/60">
-          <Link to="/" className="underline-offset-4 hover:text-white hover:underline">Back to home</Link>
-        </p>
-      </motion.div>
+      </div>
     </div>
   );
 }

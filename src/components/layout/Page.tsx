@@ -11,7 +11,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight md:text-[28px]">{title}</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight md:text-[34px]">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -24,19 +24,19 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "indigo", load
   tone?: "indigo" | "emerald" | "amber" | "rose" | "sky" | "violet"; loading?: boolean;
 }) {
   const tones = {
-    indigo: "from-indigo-500 to-violet-500 shadow-indigo-500/30", emerald: "from-emerald-500 to-teal-500 shadow-emerald-500/30",
-    amber: "from-amber-500 to-orange-500 shadow-amber-500/30", rose: "from-rose-500 to-pink-500 shadow-rose-500/30",
-    sky: "from-sky-500 to-cyan-500 shadow-sky-500/30", violet: "from-violet-500 to-fuchsia-500 shadow-violet-500/30",
+    indigo: "bg-clay-100 text-clay-700", emerald: "bg-emerald-100 text-emerald-700",
+    amber: "bg-amber-100 text-amber-700", rose: "bg-rose-100 text-rose-700",
+    sky: "bg-teal-100 text-teal-700", violet: "bg-plum-100 text-plum-700",
   };
   return (
     <Card className="relative overflow-hidden p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">{label}</p>
-          {loading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1.5 truncate font-display text-2xl font-bold">{value}</p>}
+          {loading ? <Skeleton className="mt-2 h-8 w-24" /> : <p className="mt-1.5 truncate font-display text-3xl font-semibold">{value}</p>}
           {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
         </div>
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-lg", tones[tone])}>
+        <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", tones[tone])}>
           <Icon className="size-5" />
         </span>
       </div>
@@ -46,8 +46,8 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "indigo", load
 
 export function EmptyState({ icon: Icon = Inbox, title, text, action }: { icon?: React.ComponentType<{ className?: string }>; title: string; text?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-14 text-center">
-      <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-600"><Icon className="size-6" /></span>
+    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed bg-card/60 px-6 py-14 text-center">
+      <span className="grid size-12 place-items-center rounded-2xl bg-clay-100 text-clay-700"><Icon className="size-6" /></span>
       <h3 className="mt-4 font-semibold">{title}</h3>
       {text && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{text}</p>}
       {action && <div className="mt-5">{action}</div>}

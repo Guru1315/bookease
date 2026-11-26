@@ -28,8 +28,8 @@ export default function Automation() {
     <div>
       <PageHeader title="Automation & email" description="Every background run and every email attempt, as recorded by the Edge Functions."
         actions={<Button variant="outline" onClick={() => { logs.reload(); emails.reload(); }}><RefreshCw /> Refresh</Button>} />
-      <Card className="mb-6 flex gap-3 border-sky-200 bg-sky-50/60 p-4 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0 text-sky-600" />
+      <Card className="mb-6 flex gap-3 border-teal-200 bg-teal-50/60 p-4 text-sm">
+        <Info className="mt-0.5 size-4 shrink-0 text-teal-700" />
         <p><b>Accepted</b> means Resend accepted the email for delivery; it does not prove the customer received it. <b>Delivered</b>, <b>Bounced</b> and <b>Complaint</b> come from Resend's signed webhooks. Failed sends retry with exponential backoff (up to 5 attempts) before the administrator is alerted.</p>
       </Card>
       <Tabs defaultValue="runs">
