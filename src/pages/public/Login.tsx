@@ -25,14 +25,15 @@ export default function Login() {
   if (!loading && session) return <Navigate to={next.startsWith("/") ? next : "/app"} replace />;
 
   return (
-    <div className="grid min-h-[100svh] bg-background lg:grid-cols-2">
-      <div className="bg-warm flex flex-col px-6 py-6 sm:px-10">
-        <Logo />
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-          className="mx-auto my-auto w-full max-w-sm py-12">
-          <h1 className="text-4xl font-semibold text-ink">Welcome <span className="italic text-clay-600">back</span></h1>
+    <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-neon px-6 py-6 sm:px-10">
+      <div className="absolute inset-0 -z-10 bg-grid" aria-hidden="true" />
+      <div className="lb-aurora absolute top-1/4 left-1/2 -z-10 h-[30rem] w-[40rem] -translate-x-1/2 rounded-full bg-[conic-gradient(from_180deg,#7c3aed,#c026d3,#0891b2,#7c3aed)] opacity-20 blur-[120px]" aria-hidden="true" />
+      <Logo />
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+        className="glass mx-auto my-auto w-full max-w-md rounded-3xl p-8 shadow-[0_30px_80px_-30px_rgb(124_58_237/.5)] sm:p-10">
+          <h1 className="text-4xl font-semibold text-white">Welcome <span className="text-neon">back</span></h1>
           <p className="mt-3 text-stone-600">Sign in to manage bookings, invoices and your team, or to view your own appointments.</p>
-          <Button size="lg" variant="outline" className="mt-8 w-full bg-card" disabled={busy}
+          <Button size="lg" variant="outline" className="mt-8 w-full" disabled={busy}
             onClick={async () => {
               setBusy(true); setError(null);
               try { await signInWithGoogle(next); } catch (e) { setError(friendlyError(e)); setBusy(false); }
@@ -45,20 +46,10 @@ export default function Login() {
             <p className="flex items-start gap-2.5"><Lock className="mt-0.5 size-4 shrink-0 text-teal-600" /> Your data is isolated per business with Row Level Security.</p>
           </div>
           <p className="mt-8 text-center text-sm text-muted-foreground">
-            <Link to="/" className="font-medium underline-offset-4 hover:text-clay-700 hover:underline">← Back to home</Link>
+            <Link to="/" className="font-medium underline-offset-4 hover:text-violet-300 hover:underline">← Back to home</Link>
           </p>
-        </motion.div>
-      </div>
-      <div className="relative hidden p-4 lg:block">
-        <div className="relative h-full overflow-hidden rounded-[2.5rem]">
-          <img src="/images/biz-barber.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07070c]/80 via-[#07070c]/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-10 text-cream">
-            <p className="font-display text-3xl leading-snug font-medium">Your calendar, reminders and invoices, <span className="italic text-clay-200">all in one friendly place.</span></p>
-            <p className="mt-3 text-sm text-cream/75">For salons, barbers, tutors, repair shops and consultants.</p>
-          </div>
-        </div>
-      </div>
+      </motion.div>
+      <p className="mx-auto mt-6 text-center text-xs text-stone-500">For salons, barbers, tutors, repair shops and consultants.</p>
     </div>
   );
 }
