@@ -7,7 +7,7 @@ import { money } from "@/lib/format";
 import { CircleDollarSign, FileWarning, Percent, Receipt } from "lucide-react";
 import { RevenueChart, useDashboard } from "./Dashboard";
 
-const COLORS = ["#d8643f", "#0d9488", "#0d9488", "#d97706", "#dc2626", "#874368", "#a16207"];
+const COLORS = ["#a78bfa", "#22d3ee", "#22d3ee", "#d97706", "#fb7185", "#874368", "#a16207"];
 
 export default function Reports() {
   const { business } = useCurrentBusiness();
@@ -43,14 +43,14 @@ export default function Reports() {
             {loading ? <Skeleton className="h-64" /> : (
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={data!.services.map((s) => ({ name: s.service, Completed: s.completed, Cancelled: s.cancelled, Other: Math.max(0, s.bookings - s.completed - s.cancelled) }))}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e9dfd1" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#23232f" />
                   <XAxis dataKey="name" fontSize={12} tickLine={false} axisLine={false} interval={0} tickFormatter={(v: string) => (v.length > 12 ? `${v.slice(0, 11)}…` : v)} />
                   <YAxis allowDecimals={false} fontSize={12} tickLine={false} axisLine={false} width={30} />
-                  <Tooltip contentStyle={{ borderRadius: 12 }} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #2a2a38", background: "#12121b", color: "#ededf2" }} itemStyle={{ color: "#ededf2" }} cursor={{ fill: "rgb(139 92 246 / .08)" }} />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Completed" stackId="a" fill="#0d9488" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="Other" name="Upcoming / other" stackId="a" fill="#d8643f" />
-                  <Bar dataKey="Cancelled" stackId="a" fill="#dc2626" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Completed" stackId="a" fill="#22d3ee" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="Other" name="Upcoming / other" stackId="a" fill="#a78bfa" />
+                  <Bar dataKey="Cancelled" stackId="a" fill="#fb7185" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -65,7 +65,7 @@ export default function Reports() {
                   <Pie data={outcome} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={3}>
                     {outcome.map((_, i) => <Cell key={i} fill={[COLORS[2], COLORS[4], "#a8a29e"][i]} />)}
                   </Pie>
-                  <Tooltip /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #2a2a38", background: "#12121b", color: "#ededf2" }} itemStyle={{ color: "#ededf2" }} cursor={{ fill: "rgb(139 92 246 / .08)" }} /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
                 </PieChart>
               </ResponsiveContainer>
             )}

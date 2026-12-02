@@ -52,7 +52,7 @@ export default function Login() {
       <div className="relative hidden p-4 lg:block">
         <div className="relative h-full overflow-hidden rounded-[2.5rem]">
           <img src="/images/biz-barber.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07070c]/80 via-[#07070c]/10 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-10 text-cream">
             <p className="font-display text-3xl leading-snug font-medium">Your calendar, reminders and invoices, <span className="italic text-clay-200">all in one friendly place.</span></p>
             <p className="mt-3 text-sm text-cream/75">For salons, barbers, tutors, repair shops and consultants.</p>

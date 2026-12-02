@@ -55,7 +55,7 @@ export default function MyBookings() {
 
   return (
     <div className="min-h-screen bg-muted/30">
-      <header className="border-b bg-white">
+      <header className="border-b bg-card">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
           <Logo />
           {memberships.length > 0 && <Button asChild variant="outline" size="sm"><Link to="/app">Business dashboard</Link></Button>}
@@ -73,7 +73,7 @@ export default function MyBookings() {
                     {upcoming.map((a) => {
                       const canChange = new Date(a.starts_at).getTime() - now > a.businesses.cancellation_window_hours * 3600_000;
                       return (
-                        <li key={a.id} className="flex flex-col gap-3 rounded-xl border bg-white p-4 sm:flex-row sm:items-center">
+                        <li key={a.id} className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-center">
                           <div className="flex-1">
                             <p className="font-semibold">{a.services.name} · <Link to={`/b/${a.businesses.slug}`} className="text-primary hover:underline">{a.businesses.name}</Link></p>
                             <p className="text-sm text-muted-foreground">{fmtDateTime(a.starts_at, a.businesses.timezone)} ({a.businesses.timezone}) · {money(a.price_minor_snapshot, a.businesses.currency)}</p>

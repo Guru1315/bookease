@@ -44,16 +44,16 @@ export function RevenueChart({ data, currency }: { data: { month: string; invoic
     <ResponsiveContainer width="100%" height={260}>
       <AreaChart data={rows} margin={{ left: 0, right: 8, top: 8 }}>
         <defs>
-          <linearGradient id="gInv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d8643f" stopOpacity={0.35} /><stop offset="1" stopColor="#d8643f" stopOpacity={0} /></linearGradient>
-          <linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0d9488" stopOpacity={0.4} /><stop offset="1" stopColor="#0d9488" stopOpacity={0} /></linearGradient>
+          <linearGradient id="gInv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a78bfa" stopOpacity={0.35} /><stop offset="1" stopColor="#a78bfa" stopOpacity={0} /></linearGradient>
+          <linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#22d3ee" stopOpacity={0.4} /><stop offset="1" stopColor="#22d3ee" stopOpacity={0} /></linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e9dfd1" vertical={false} />
-        <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} stroke="#8a7a6f" />
-        <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="#8a7a6f" width={56} tickFormatter={(v) => moneyCompact(v * 100, currency)} />
-        <Tooltip formatter={(v: number) => money(v * 100, currency)} contentStyle={{ borderRadius: 12, border: "1px solid #e9dfd1" }} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#23232f" vertical={false} />
+        <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} stroke="#7c7c8f" />
+        <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="#7c7c8f" width={56} tickFormatter={(v) => moneyCompact(v * 100, currency)} />
+        <Tooltip formatter={(v: number) => money(v * 100, currency)} contentStyle={{ borderRadius: 12, border: "1px solid #2a2a38", background: "#12121b", color: "#ededf2" }} itemStyle={{ color: "#ededf2" }} cursor={{ fill: "rgb(139 92 246 / .08)" }} />
         <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-        <Area type="monotone" dataKey="Invoiced" stroke="#d8643f" strokeWidth={2} fill="url(#gInv)" />
-        <Area type="monotone" dataKey="Collected" stroke="#0d9488" strokeWidth={2} fill="url(#gCol)" />
+        <Area type="monotone" dataKey="Invoiced" stroke="#a78bfa" strokeWidth={2} fill="url(#gInv)" />
+        <Area type="monotone" dataKey="Collected" stroke="#22d3ee" strokeWidth={2} fill="url(#gCol)" />
       </AreaChart>
     </ResponsiveContainer>
   );

@@ -38,8 +38,8 @@ function BusinessSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex w-full items-center gap-3 rounded-2xl border bg-card px-3 py-2.5 text-left shadow-xs transition hover:border-clay-200 cursor-pointer">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-clay-600 font-display text-base font-semibold text-cream">
+        <button className="flex w-full items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-left transition hover:border-violet-400/40 hover:bg-white/[0.06] cursor-pointer">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,#8b5cf6,#d946ef)] text-base font-semibold text-white shadow-[0_0_20px_-4px_rgb(168_85_247/.7)]">
             {business?.name.slice(0, 1).toUpperCase()}
           </span>
           <span className="min-w-0 flex-1">
@@ -76,42 +76,42 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         {nav.map((i) => (
           <NavLink key={i.to} to={i.to} end={i.to === "/app"} onClick={onNavigate}
             className={({ isActive }) => cn("group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition",
-              isActive ? "bg-card text-ink shadow-[0_1px_3px_rgb(43_34_29/.08)]" : "text-stone-600 hover:bg-card/60 hover:text-ink")}>
+              isActive ? "bg-[linear-gradient(90deg,rgb(139_92_246/.22),rgb(139_92_246/.04))] text-white shadow-[inset_2px_0_0_#a78bfa]" : "text-stone-600 hover:bg-white/[0.04] hover:text-white")}>
             {({ isActive }) => (
               <>
-                <i.icon className={cn("size-4", isActive ? "text-clay-600" : "text-stone-400 group-hover:text-stone-600")} />
+                <i.icon className={cn("size-4", isActive ? "text-violet-300 drop-shadow-[0_0_6px_rgb(167_139_250/.9)]" : "text-stone-400 group-hover:text-stone-600")} />
                 {i.label}
               </>
             )}
           </NavLink>
         ))}
-        <div className="mt-4 border-t border-border pt-4">
+        <div className="mt-4 border-t border-white/[0.06] pt-4">
           {business && (
             <a href={`/b/${business.slug}`} target="_blank" rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-card/60 hover:text-ink">
+              className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-white/[0.04] hover:text-white">
               <ExternalLink className="size-4 text-stone-400" /> Public booking page
             </a>
           )}
-          <NavLink to="/my" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-card/60 hover:text-ink">
+          <NavLink to="/my" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-stone-600 hover:bg-white/[0.04] hover:text-white">
             <UserRound className="size-4 text-stone-400" /> My bookings
           </NavLink>
           {profile?.is_approver && (
-            <NavLink to="/admin#approvals" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-clay-700 hover:bg-card/60">
+            <NavLink to="/admin#approvals" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-fuchsia-300 hover:bg-white/[0.04]">
               <CalendarCheck className="size-4" /> Approvals & services
             </NavLink>
           )}
           {profile?.is_platform_admin && (
-            <NavLink to="/admin" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-amber-800 hover:bg-card/60">
+            <NavLink to="/admin" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-amber-300 hover:bg-white/[0.04]">
               <ShieldCheck className="size-4" /> Platform admin
             </NavLink>
           )}
         </div>
       </nav>
       {business && (
-        <div className="mx-3 mb-4 rounded-2xl border border-clay-200/70 bg-clay-50 p-4">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-clay-800"><Sparkles className="size-4" /> Share your page</p>
+        <div className="mx-3 mb-4 neon-border overflow-hidden rounded-2xl bg-[radial-gradient(120%_120%_at_0%_0%,rgb(139_92_246/.22),transparent_60%)] p-4">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-white"><Sparkles className="size-4" /> Share your page</p>
           <p className="mt-1 text-xs leading-relaxed text-stone-600">Post your booking link on WhatsApp or Instagram so customers can book themselves.</p>
-          <a href={`/b/${business.slug}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-clay-700 hover:underline">
+          <a href={`/b/${business.slug}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-violet-300 hover:underline">
             /b/{business.slug} <ExternalLink className="size-3" />
           </a>
         </div>
@@ -127,10 +127,10 @@ function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex items-center gap-2 rounded-full border bg-card py-1 pr-3 pl-1 text-sm shadow-xs transition hover:bg-muted cursor-pointer" aria-label="Account menu">
+        <button className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pr-3 pl-1 text-sm transition hover:bg-white/[0.08] cursor-pointer" aria-label="Account menu">
           {profile?.avatar_url
             ? <img src={profile.avatar_url} alt="" className="size-7 rounded-full" referrerPolicy="no-referrer" />
-            : <span className="grid size-7 place-items-center rounded-full bg-clay-100 text-xs font-bold text-clay-700">{name.slice(0, 1)}</span>}
+            : <span className="grid size-7 place-items-center rounded-full bg-violet-500/25 text-xs font-bold text-violet-200">{name.slice(0, 1)}</span>}
           <span className="hidden max-w-36 truncate font-medium sm:block">{name}</span>
         </button>
       </DropdownMenuTrigger>
@@ -149,21 +149,22 @@ export function AppShell() {
   const [open, setOpen] = useState(false);
   const { business, membership } = useBusiness();
   return (
-    <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-sand/60 lg:block">
+    <div className="min-h-screen bg-neon">
+      <div className="pointer-events-none fixed inset-0 bg-grid opacity-60" aria-hidden="true" />
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-white/[0.06] bg-[#0a0a11]/80 backdrop-blur-xl lg:block">
         <SidebarContent />
       </aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-[#f6efe4] shadow-2xl">
-            <button className="absolute top-5 right-3 rounded-full p-1 text-stone-500 hover:text-ink cursor-pointer" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <aside className="absolute inset-y-0 left-0 w-72 border-r border-white/10 bg-[#0b0b12] shadow-2xl">
+            <button className="absolute top-5 right-3 rounded-full p-1 text-stone-500 hover:text-white cursor-pointer" onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
             <SidebarContent onNavigate={() => setOpen(false)} />
           </aside>
         </div>
       )}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur-xl md:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-white/[0.06] bg-[#07070c]/70 px-4 backdrop-blur-xl md:px-8">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></Button>
           <Link to="/app" className="lg:hidden"><LogoMark className="size-7" /></Link>
           <div className="min-w-0 flex-1">
@@ -174,7 +175,7 @@ export function AppShell() {
           </div>
           <UserMenu />
         </header>
-        <main className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
+        <main className="relative mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
           <Outlet />
         </main>
       </div>

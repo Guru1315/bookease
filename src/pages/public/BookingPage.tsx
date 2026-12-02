@@ -100,7 +100,7 @@ export default function BookingPage() {
             {session ? <Button asChild variant="outline"><Link to="/my">My bookings</Link></Button> : null}
           </div>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mt-12 flex items-start gap-5">
-            <span className="hidden size-20 shrink-0 place-items-center rounded-[1.75rem] bg-clay-600 font-display text-4xl font-semibold text-cream shadow-[0_12px_28px_-12px_rgb(189_77_43/.6)] sm:grid">
+            <span className="hidden size-20 shrink-0 place-items-center rounded-[1.75rem] bg-[linear-gradient(135deg,#8b5cf6,#d946ef)] font-display text-4xl font-semibold text-cream shadow-[0_12px_32px_-10px_rgb(168_85_247/.7)] sm:grid">
               {b.name.slice(0, 1).toUpperCase()}
             </span>
             <div className="max-w-2xl">

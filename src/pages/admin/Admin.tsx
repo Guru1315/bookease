@@ -47,7 +47,7 @@ export default function Admin() {
   const o = data?.overview;
   return (
     <div className="min-h-screen bg-background">
-      <header className="bg-forest px-4 py-5 text-cream md:px-8">
+      <header className="bg-[linear-gradient(135deg,#1e1438,#0b0b14)] px-4 py-5 text-cream md:px-8">
         <div className="mx-auto flex max-w-7xl items-center gap-3">
           <Link to="/app" className="rounded-full p-1.5 hover:bg-white/10" aria-label="Back to app"><ArrowLeft className="size-5" /></Link>
           <ShieldCheck className="size-6 text-clay-300" />

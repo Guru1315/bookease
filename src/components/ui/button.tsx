@@ -8,13 +8,13 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-sm shadow-clay-700/20 hover:bg-clay-700",
-        destructive: "bg-destructive text-white shadow-sm hover:bg-destructive/90",
-        outline: "border border-input bg-card shadow-xs hover:border-clay-300 hover:bg-clay-50 hover:text-clay-800",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        glow: "bg-primary text-primary-foreground shadow-[0_6px_20px_-6px_rgb(189_77_43/.55)] hover:-translate-y-px hover:bg-clay-700 hover:shadow-[0_10px_24px_-8px_rgb(155_61_35/.6)] active:translate-y-0",
+        default: "bg-violet-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/.18),0_4px_18px_-6px_rgb(139_92_246/.7)] hover:bg-violet-500",
+        destructive: "bg-[#e11d48] text-white shadow-[0_6px_20px_-8px_rgb(225_29_72/.8)] hover:bg-[#f43f5e]",
+        outline: "border border-white/10 bg-white/[0.03] text-foreground backdrop-blur hover:border-violet-400/40 hover:bg-white/[0.07]",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-white/10",
+        ghost: "text-foreground/80 hover:bg-white/[0.06] hover:text-foreground",
+        link: "text-violet-300 underline-offset-4 hover:underline",
+        glow: "relative bg-[linear-gradient(110deg,#7c3aed,#c026d3_55%,#0891b2)] bg-[length:200%_100%] bg-left text-white shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_8px_30px_-8px_rgb(168_85_247/.8)] transition-[background-position,transform,box-shadow] duration-500 hover:-translate-y-px hover:bg-right hover:shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_14px_40px_-10px_rgb(217_70_239/.9)] active:translate-y-0",
       },
       size: {
         default: "h-9 px-4 py-2",

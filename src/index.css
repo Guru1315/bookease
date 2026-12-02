@@ -2,30 +2,105 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* =====================================================================
+   LocalBiz Cloud · "Neon Night" design system
+   Dark premium surfaces, violet → fuchsia → cyan neon accents, glass.
+   The named palettes the pages use (clay, plum, stone, emerald, ...) are
+   re-mapped to dark-friendly values: low shades become glowing tints,
+   high shades become light text, so every screen converts consistently.
+   ===================================================================== */
 @theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --color-clay-50: #fdf4ef;
-  --color-clay-100: #fbe6db;
-  --color-clay-200: #f6cbb5;
-  --color-clay-300: #eea688;
-  --color-clay-400: #e5825f;
-  --color-clay-500: #d8643f;
-  --color-clay-600: #bd4d2b;
-  --color-clay-700: #9b3d23;
-  --color-clay-800: #7a3220;
-  --color-clay-900: #5f2a1d;
-  --color-plum-50: #f9f1f5;
-  --color-plum-100: #f2e0ea;
-  --color-plum-200: #e4c0d4;
-  --color-plum-500: #a2557f;
-  --color-plum-600: #874368;
-  --color-plum-700: #6e3655;
-  --color-plum-900: #43223a;
-  --color-cream: #fbf6ef;
-  --color-sand: #f3eadc;
-  --color-ink: #2b221d;
-  --color-forest: #1f3b36;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* brand = violet (was clay) */
+  --color-clay-50: rgb(139 92 246 / .09);
+  --color-clay-100: rgb(139 92 246 / .15);
+  --color-clay-200: rgb(139 92 246 / .28);
+  --color-clay-300: rgb(167 139 250 / .55);
+  --color-clay-400: #a78bfa;
+  --color-clay-500: #8b5cf6;
+  --color-clay-600: #a78bfa;
+  --color-clay-700: #c4b5fd;
+  --color-clay-800: #ddd6fe;
+  --color-clay-900: #ede9fe;
+  /* secondary accent = fuchsia (was plum) */
+  --color-plum-50: rgb(217 70 239 / .09);
+  --color-plum-100: rgb(217 70 239 / .15);
+  --color-plum-200: rgb(217 70 239 / .3);
+  --color-plum-500: #d946ef;
+  --color-plum-600: #e879f9;
+  --color-plum-700: #f0abfc;
+  --color-plum-900: #fae8ff;
+  /* neutrals (stone → zinc night) */
+  --color-stone-50: #111118;
+  --color-stone-100: #16161f;
+  --color-stone-200: #23232e;
+  --color-stone-300: #34343f;
+  --color-stone-400: #6b6b7b;
+  --color-stone-500: #8b8b9a;
+  --color-stone-600: #a3a3b2;
+  --color-stone-700: #c6c6d0;
+  --color-stone-800: #e0e0e7;
+  --color-stone-900: #f2f2f6;
+  /* status colours: tints for backgrounds, light shades for text */
+  --color-emerald-50: rgb(16 185 129 / .1);
+  --color-emerald-100: rgb(16 185 129 / .16);
+  --color-emerald-200: rgb(16 185 129 / .32);
+  --color-emerald-300: #34d399;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-amber-50: rgb(245 158 11 / .1);
+  --color-amber-100: rgb(245 158 11 / .16);
+  --color-amber-200: rgb(245 158 11 / .32);
+  --color-amber-300: #fbbf24;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-red-50: rgb(239 68 68 / .1);
+  --color-red-100: rgb(239 68 68 / .16);
+  --color-red-200: rgb(239 68 68 / .32);
+  --color-red-300: #f87171;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-rose-50: rgb(244 63 94 / .1);
+  --color-rose-100: rgb(244 63 94 / .16);
+  --color-rose-200: rgb(244 63 94 / .32);
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #fb7185;
+  --color-rose-700: #fda4af;
+  --color-teal-50: rgb(34 211 238 / .09);
+  --color-teal-100: rgb(34 211 238 / .15);
+  --color-teal-200: rgb(34 211 238 / .3);
+  --color-teal-300: #67e8f9;
+  --color-teal-400: #22d3ee;
+  --color-teal-500: #06b6d4;
+  --color-teal-600: #22d3ee;
+  --color-teal-700: #67e8f9;
+  --color-teal-800: #a5f3fc;
+  --color-sky-50: rgb(56 189 248 / .1);
+  --color-sky-100: rgb(56 189 248 / .16);
+  --color-sky-200: rgb(56 189 248 / .3);
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #38bdf8;
+  --color-sky-700: #7dd3fc;
+  /* legacy named colours from the previous theme */
+  --color-cream: #f2f2f6;
+  --color-sand: #0d0d14;
+  --color-ink: #f2f2f6;
+  --color-forest: #0f0f18;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -51,60 +126,114 @@
 }
 
 :root {
+  color-scheme: dark;
   --radius: 0.9rem;
-  --background: #fbf6ef;
-  --foreground: #2b221d;
-  --card: #ffffff;
-  --card-foreground: #2b221d;
-  --popover: #ffffff;
-  --popover-foreground: #2b221d;
-  --primary: #bd4d2b;
-  --primary-foreground: #fffaf6;
-  --secondary: #f3eadc;
-  --secondary-foreground: #3d3029;
-  --muted: #f5eee4;
-  --muted-foreground: #74645a;
-  --accent: #fbe6db;
-  --accent-foreground: #7a3220;
-  --destructive: #c4372f;
-  --border: #e9dfd1;
-  --input: #e2d6c6;
-  --ring: #d8643f;
+  --background: #07070c;
+  --foreground: #ededf2;
+  --card: #0e0e16;
+  --card-foreground: #ededf2;
+  --popover: #12121b;
+  --popover-foreground: #ededf2;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #171722;
+  --secondary-foreground: #d8d8e2;
+  --muted: #13131c;
+  --muted-foreground: #8e8e9f;
+  --accent: #1c1631;
+  --accent-foreground: #d4c8ff;
+  --destructive: #f43f5e;
+  --border: #22222f;
+  --input: #2a2a38;
+  --ring: #8b5cf6;
 }
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-background text-foreground font-sans antialiased; font-feature-settings: "cv11", "ss01"; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; font-optical-sizing: auto; }
-  ::selection { background: var(--color-clay-200); color: var(--color-ink); }
+  html { -webkit-tap-highlight-color: transparent; background: var(--background); }
+  body { @apply bg-background text-foreground font-sans antialiased; font-feature-settings: "ss01", "cv11"; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.035em; }
+  ::selection { background: rgb(139 92 246 / .45); color: #fff; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #262633; border-radius: 99px; border: 2px solid var(--background); }
+  ::-webkit-scrollbar-track { background: transparent; }
+  input[type="time"]::-webkit-calendar-picker-indicator, input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.8); }
 }
 
-/* ------------------------------------------------------------------ Warm theme helpers */
-@keyframes lb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+/* ------------------------------------------------------------------ Neon helpers */
+@keyframes lb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes lb-shimmer { 100% { transform: translateX(100%); } }
 @keyframes lb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes lb-aurora { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 33% { transform: translate3d(6%, -4%, 0) scale(1.08); } 66% { transform: translate3d(-5%, 3%, 0) scale(.95); } }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+@keyframes lb-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes lb-beam { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+@keyframes lb-pulse-dot { 0% { box-shadow: 0 0 0 0 rgb(52 211 153 / .6); } 100% { box-shadow: 0 0 0 10px rgb(52 211 153 / 0); } }
+
 .lb-float { animation: lb-float 6s ease-in-out infinite; }
 .lb-marquee { animation: lb-marquee 45s linear infinite; }
+.lb-aurora { animation: lb-aurora 18s ease-in-out infinite; }
+.lb-pan { background-size: 200% 200%; animation: lb-pan 6s ease-in-out infinite; }
+.lb-pulse-dot { animation: lb-pulse-dot 1.8s ease-out infinite; }
 
-/* soft paper grain + warm blobs used on public pages */
-.bg-warm {
+/* page background: deep night with violet/cyan glows (kept name .bg-warm for existing pages) */
+.bg-warm, .bg-neon {
   background-color: var(--background);
   background-image:
-    radial-gradient(40rem 28rem at 100% -10%, rgb(238 166 136 / .22), transparent 70%),
-    radial-gradient(36rem 26rem at -10% 10%, rgb(31 59 54 / .07), transparent 70%);
+    radial-gradient(48rem 30rem at 85% -12%, rgb(139 92 246 / .22), transparent 70%),
+    radial-gradient(40rem 28rem at -8% 8%, rgb(34 211 238 / .10), transparent 70%),
+    radial-gradient(36rem 26rem at 50% 115%, rgb(217 70 239 / .10), transparent 70%);
 }
+/* faint technical grid, fades out towards the edges */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 80%);
+}
+.text-neon {
+  background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 22%, #e879f9 50%, #67e8f9 85%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: lb-pan 8s ease-in-out infinite;
+}
+/* used by the old theme for highlighted words: now a glowing neon underline */
 .squiggle {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M2 8c12-6 22-6 34 0s22 6 34 0 22-6 34 0 10 3 14 2' fill='none' stroke='%23e5825f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: 0 100%; background-size: 100% .35em; padding-bottom: .12em;
+  background-image: linear-gradient(90deg, #8b5cf6, #e879f9, #22d3ee);
+  background-repeat: no-repeat; background-position: 0 96%; background-size: 100% .09em; padding-bottom: .08em;
 }
+.glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / .02));
+  border: 1px solid rgb(255 255 255 / .09);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+/* animated gradient border (wrap content in an element with .neon-border) */
+.neon-border { position: relative; isolation: isolate; }
+.neon-border::before {
+  content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; z-index: -1;
+  background: linear-gradient(120deg, #8b5cf6, #e879f9, #22d3ee, #8b5cf6);
+  background-size: 300% 300%; animation: lb-pan 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* cursor-following spotlight: set --mx/--my on the element (see useSpotlight) */
+.spotlight { position: relative; overflow: hidden; }
+.spotlight::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(167 139 250 / .14), transparent 45%);
+}
+.spotlight:hover::after { opacity: 1; }
+.glow-violet { box-shadow: 0 0 0 1px rgb(139 92 246 / .35), 0 12px 50px -12px rgb(139 92 246 / .55); }
+
 .skeleton-shimmer { position: relative; overflow: hidden; }
 .skeleton-shimmer::after {
   content: ""; position: absolute; inset: 0; transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .06), transparent);
   animation: lb-shimmer 1.4s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lb-float, .lb-marquee, .skeleton-shimmer::after { animation: none !important; }
+  .lb-float, .lb-marquee, .lb-aurora, .lb-pan, .lb-pulse-dot, .text-neon, .neon-border::before, .skeleton-shimmer::after { animation: none !important; }
 }

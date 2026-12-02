@@ -43,7 +43,7 @@ export function Tooltip({ content, children }: { content: React.ReactNode; child
     <TooltipPrimitive.Root delayDuration={200}>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
       <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content sideOffset={6} className="z-50 max-w-xs rounded-md bg-ink px-2.5 py-1.5 text-xs text-white shadow-md">
+        <TooltipPrimitive.Content sideOffset={6} className="z-50 max-w-xs rounded-lg border border-white/10 bg-[#1a1a26] px-2.5 py-1.5 text-xs text-white shadow-xl">
           {content}
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
