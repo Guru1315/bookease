@@ -96,6 +96,8 @@ Open http://localhost:5173. Full setup (Google OAuth, Resend, Cloudflare, GitHub
 | Public API security (anon key only) | `npm run test:security` | 29 / 29 pass |
 | Live pipeline: trigger → pg_net → Edge Function → claim → PDF → Storage → Resend | see [docs/TESTING.md](docs/TESTING.md) | verified |
 
+## This Project Is Still In Progress Soon May Complete.....
+
 ## Free-tier notes
 
 Supabase Free: 500 MB DB, 1 GB storage, 500k Edge Function invocations / month, projects pause after 7 days of
